@@ -1,0 +1,51 @@
+# Lua · compila el programa que escribe lo que se dice. whisper.cpp con Vulkan y nuestra puerta
+# (herramientas/voz/escribir.cpp). Los binarios de Windows que publica whisper.cpp no traen Vulkan. Se lanza a mano y deja un zip.
+name: Programa de voz
+on:
+  workflow_dispatch:
+    inputs:
+      whisper: { description: 'Etiqueta de whisper.cpp', default: 'v1.9.6', required: true }
+permissions: { contents: read }
+env: { VULKAN: '1.4.350.0' }
+jobs:
+  compilar:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: lua }
+      - name: Vulkan
+        shell: pwsh
+        run: |
+          curl.exe -sSfLo $env:RUNNER_TEMP/vk.exe "https://sdk.lunarg.com/sdk/download/$env:VULKAN/windows/vulkansdk-windows-X64-$env:VULKAN.exe"
+          Start-Process -Wait "$env:RUNNER_TEMP/vk.exe" '--accept-licenses --default-answer --confirm-command install'
+          "VULKAN_SDK=C:\VulkanSDK\$env:VULKAN" >> $env:GITHUB_ENV; "C:\VulkanSDK\$env:VULKAN\bin" >> $env:GITHUB_PATH
+      - name: Preparar
+        shell: pwsh
+        run: |
+          git clone -q --depth 1 -b '${{ inputs.whisper }}' https://github.com/ggml-org/whisper.cpp w
+          git -C w log -1 --format=%H
+          New-Item -ItemType Directory w/examples/lua | Out-Null
+          Copy-Item lua/herramientas/voz/escribir.cpp w/examples/lua/
+          "add_executable(escribir escribir.cpp)`ntarget_link_libraries(escribir PRIVATE whisper)" | Set-Content w/examples/lua/CMakeLists.txt
+          Add-Content w/CMakeLists.txt "`nadd_subdirectory(examples/lua)"
+      # con clang, que en el procesador va varias veces más rápido que el compilador de Microsoft
+      - name: Compilar
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          cmake -S w -B b -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DWHISPER_BUILD_EXAMPLES=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DBUILD_SHARED_LIBS=ON -DGGML_BACKEND_DL=ON -DGGML_NATIVE=OFF -DGGML_CPU_ALL_VARIANTS=ON -DGGML_VULKAN=ON -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=ON || exit /b 1
+          cmake --build b || exit /b 1
+      - name: Juntar
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory voz | Out-Null
+          Get-ChildItem b/bin -Include escribir.exe,*.dll -Recurse | Where-Object Name -ne parakeet.dll | Copy-Item -Destination voz
+          # las librerías de C++ de Microsoft, de su carpeta de redistribuibles. Un Windows recién puesto no las trae
+          $crt = Get-ChildItem 'C:\Program Files\Microsoft Visual Studio\2022\*\VC\Redist\MSVC\*\x64\Microsoft.VC143.CRT' | Sort-Object FullName | Select-Object -Last 1
+          foreach ($d in 'msvcp140.dll','msvcp140_1.dll','vcruntime140.dll','vcruntime140_1.dll') { Copy-Item (Join-Path $crt $d) voz }
+          Copy-Item w/LICENSE voz/LICENCIA_whisper.cpp.txt
+          Get-ChildItem voz | Format-Table Name,Length
+          "tarjetas" | ./voz/escribir.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: voz, path: voz }

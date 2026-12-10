@@ -1,0 +1,107 @@
+{
+  "manifest_version": "0.3",
+  "name": "lua",
+  "display_name": "Lua",
+  "version": "1.4.0",
+  "description": "Edita en Lua, el editor de vídeo, desde el chat: abre proyectos, monta, revisa y exporta en tu pantalla, con deshacer.",
+  "long_description": "Lua es un editor de vídeo para Windows. Con este conector Claude trabaja en el Lua de este ordenador: abre o crea proyectos, importa medios, cambia la línea de tiempo con pasos que se pueden deshacer, mira fotogramas, revisa lo que se puede medir y exporta. Todo lo que hace se ve en la ventana de Lua y entra en su historial. Si Lua no está abierto, lo abre. Antes hay que encender en Lua «Dejar que una IA trabaje en Lua».",
+  "author": {
+    "name": "Michael Cebral López",
+    "url": "https://mcebral.com"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/lanzador.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/lanzador.js"
+      ],
+      "env": {
+        "LUA_HOME": "${user_config.carpeta_lua}"
+      }
+    }
+  },
+  "user_config": {
+    "carpeta_lua": {
+      "type": "directory",
+      "title": "Carpeta de Lua",
+      "description": "Solo si Lua no está en su sitio de siempre. La carpeta que tiene dentro app\\mcp.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "tools": [
+    {
+      "name": "lua_ayuda",
+      "description": "Empieza aquí si no conoces Lua. Qué es, cómo se trabaja y, con tema, el detalle (operaciones, efectos, formas, rotulos, errores, calidad)."
+    },
+    {
+      "name": "lua_proyecto",
+      "description": "Los proyectos de Lua. accion lista (los que hay y el abierto), abrir (id), nuevo (nombre y formato {ancho, alto, fps}) o importar (rutas de archivos del disco; devuelve sus rid)."
+    },
+    {
+      "name": "lua_ver",
+      "description": "El proyecto abierto como texto corto: formato, pistas, medios y una tabla de clips con sus tiempos en segundos. detalle 0 resumen, 1 tabla, 2 con transformaciones y parámetros."
+    },
+    {
+      "name": "lua_hacer",
+      "description": "Cambia el proyecto con código JavaScript (cuerpo de una función async con `api` a mano) en pasos con deshacer que el usuario ve. Ejemplo: return api.hacer('Subir el título', (s) => { const c = s.clips.find(c => c.texto); c.transform = { ...c.transform, y: [[0, 0.3]] }; }). Con ensayo true se hace sobre una copia: devuelve cómo quedaría y lo que la revisión vería, sin tocar el proyecto del usuario. Lo que él fijó a mano no se toca salvo con api.hacer(etiqueta, fn, { fijados: true })."
+    },
+    {
+      "name": "lua_mirar",
+      "description": "Una hoja de contacto de los segundos pedidos, tal como saldrá al exportar. Úsala antes de dar nada por bueno: los fotogramas del golpe y uno asentado por entrada."
+    },
+    {
+      "name": "lua_revisar",
+      "description": "Lo que se puede medir sin mirar: medios que faltan, fondos por quitar, textos fuera del cuadro o pequeños, golpes fuera del compás, huecos negros. Cada problema con su arreglo."
+    },
+    {
+      "name": "lua_exportar",
+      "description": "Exporta el proyecto entero, espera y devuelve la ruta y lo medido (sonoridad, picos). destino youtube (al tamaño de la secuencia), redes o revision; calidad recomendada, alta o maxima."
+    },
+    {
+      "name": "lua_referencia",
+      "description": "Analiza un vídeo que hay que imitar (un archivo del disco): cortes, congelados, sonoridad y una hoja de contacto de cada tramo. No necesita el editor. desde y hasta acotan el tramo en segundos."
+    },
+    {
+      "name": "lua_texto",
+      "description": "Transcribir, leer y buscar lo que se dice, quitar muletillas y pausas, subtítulos"
+    },
+    {
+      "name": "lua_audio",
+      "description": "Mejora de voz de una toma o una pista"
+    },
+    {
+      "name": "lua_biblioteca",
+      "description": "Música, sonidos e imágenes guardados"
+    },
+    {
+      "name": "lua_imagen",
+      "description": "Foto en 3D con movimiento de cámara y ampliar fotos"
+    },
+    {
+      "name": "lua_historial",
+      "description": "Ver, deshacer y rehacer los pasos"
+    },
+    {
+      "name": "lua_trabajos",
+      "description": "Lo que Lua está haciendo por detrás"
+    }
+  ],
+  "keywords": [
+    "vídeo",
+    "edición",
+    "montaje",
+    "lua"
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

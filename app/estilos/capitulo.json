@@ -1,0 +1,35 @@
+{
+ "id": "capitulo",
+ "version": 1,
+ "descripcion": "El título de una parte, arriba de la imagen, con una línea pequeña debajo. No tapa los subtítulos.",
+ "fuente": "fonts/estudio/Anton-Regular.ttf",
+ "alto_pct": 8,
+ "mayusculas": true,
+ "color": "#FFFFFF",
+ "opacidad": 1.0,
+ "ajustar_ancho": true,
+ "ancho_pct": 56,
+ "alto_max_pct": 8.5,
+ "escala_segunda": 0.5,
+ "solape_lineas": -0.15,
+ "contorno": {
+  "px": 8,
+  "color": "#000000"
+ },
+ "sombra": {
+  "blur": 14,
+  "dy": 6,
+  "alpha": 0.7,
+  "color": "#000000"
+ },
+ "posicion_y_pct": 15,
+ "entrada": {
+  "tipo": "pop",
+  "de": 0.7,
+  "pico": 1.07,
+  "ms": 240
+ },
+ "salida": {
+  "ms": 180
+ }
+}

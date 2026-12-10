@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "fuente": "fonts/estudio/Montserrat-Medium.ttf",
+ "fuente_activa": "fonts/estudio/Montserrat-Black.ttf",
+ "alto_pct": 5.2,
+ "sin_puntuacion": true,
+ "color": "#FFFFFF",
+ "opacidad_inactiva": 0.9,
+ "color_enfasis": "#FFD23F",
+ "escala_enfasis": 1.08,
+ "contorno": {
+  "px": 2,
+  "color": "#000000"
+ },
+ "sombra": {
+  "blur": 16,
+  "dy": 5,
+  "alpha": 0.9,
+  "color": "#000000"
+ },
+ "max_ancho_pct": 78,
+ "interlinea": 1.0,
+ "posicion_y_pct": 62,
+ "entrada": {
+  "tipo": "fundido",
+  "ms": 120
+ },
+ "anticipo_ms": 40,
+ "agrupar": {
+  "max_palabras": 4,
+  "max_car": 22,
+  "pausa_corte_ms": 300
+ },
+ "id": "minusculas",
+ "minusculas": true,
+ "descripcion": "Como Mayúsculas, en minúsculas y con una letra más fina."
+}

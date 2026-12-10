@@ -1,0 +1,98 @@
+/* ---- entrega: exportar, cola de exportación, secuencias y encajar ----
+   Archivo propio para no tocar los compartidos. Las fichas son las de base.css */
+
+/* diálogo de exportar */
+.exp-dialogo .dialogo-cuerpo { gap: var(--e4); }
+.exp-fila { display: flex; gap: var(--e3); }
+.exp-fila .exp-campo { min-width: 0; }
+.exp-sec { flex: 0 0 180px; }
+.exp-sec .desp, .exp-sec .campo { width: 100%; }
+.exp-nombre { flex: 1; }
+.exp-opciones { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+.exp-opciones .casilla { min-height: 26px; gap: var(--e2); }
+.exp-opciones .casilla > label { cursor: pointer; }
+.exp-opciones .casilla .etq { margin-left: 2px; }
+.exp-opciones .casilla.apagada { color: var(--apagado); cursor: default; }
+.exp-opciones .casilla.apagada > label { cursor: default; }
+.exp-copiar { margin-left: auto; height: 22px; padding: 0 8px; border: 0; border-radius: var(--r-s); background: transparent; color: var(--azul-t); font: inherit;
+  font-size: var(--f-xs); font-weight: 500; cursor: pointer; }
+.exp-copiar:hover { background: var(--azul-p); }
+.exp-copiar:active { background: var(--azul-b); }
+.exp-copiar:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--azul); }
+.exp-avisos { display: flex; flex-direction: column; gap: 2px; padding: var(--e2) var(--e3); border-radius: var(--r-l); background: var(--arena, var(--arena2)); }
+.exp-avisos-cab { display: flex; align-items: center; gap: 6px; height: 24px; color: var(--arena-t, var(--arena-t2)); }
+.exp-avisos-cab b { font-weight: 600; font-size: var(--f-s); color: var(--tinta); }
+.exp-aviso { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: var(--e2); height: 28px; font-size: var(--f-s); color: var(--tinta2); }
+.exp-aviso-t { color: var(--apagado); font-size: var(--f-xs); }
+.exp-aviso .btn.peq { width: auto; padding: 0 10px; height: 24px; background: var(--papel); }
+.exp-avisos > .etq { padding: 2px 0 2px 52px; }
+.exp-pie-nota { max-width: 230px; line-height: 1.35; }
+.exp-trabajo { display: flex; flex-direction: column; gap: 2px; }
+.exp-trabajo b { font-weight: 600; font-size: var(--f-m); color: var(--tinta); }
+.exp-sigue { margin: 0; line-height: 1.45; }
+.dialogo-pie .btn > svg { flex: none; }
+
+/* la cola en la cabecera: discreta, sin fondo hasta pasar el ratón, el anillo en azul mientras exporta */
+.cola-boton { display: inline-flex; align-items: center; gap: 6px; color: var(--tinta2); font-weight: 500; }
+.cola-boton > svg { color: var(--apagado); flex: none; }
+.cola-boton.activa > svg { color: var(--azul); }
+.cola-boton.mal > svg { color: var(--coral-t); }
+.cola-mas { color: var(--apagado); font-size: var(--f-xs); font-weight: 400; }
+.cola-anillo.girando { animation: girar 1.1s linear infinite; }
+.menu-cola { max-width: 420px; }
+.cola-fila { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: var(--e1); padding: 2px var(--e1) 2px var(--e2); border-radius: var(--r-s); }
+.cola-fila:hover { background: var(--sup); }
+.cola-ico { display: flex; color: var(--apagado); }
+.cola-fila.e-exportando .cola-ico, .cola-fila.e-preparando .cola-ico, .cola-fila.e-terminando .cola-ico { color: var(--azul); }
+.cola-fila.e-hecho .cola-ico { color: var(--verde); }
+.cola-fila.e-error .cola-ico { color: var(--coral-t); }
+.menu .cola-fila .cola-texto { height: auto; min-height: 38px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 3px 4px; background: none; min-width: 0; }
+.menu .cola-fila .cola-texto:hover { background: none; }
+.cola-texto b { font-weight: 500; color: var(--tinta); max-width: 100%; }
+.cola-texto .etq { max-width: 100%; }
+
+/* secuencias, en la cabecera: un desplegable con el nombre, nada de pestañas */
+.sec-boton { height: 26px; display: inline-flex; align-items: center; gap: 6px; max-width: 200px; padding: 0 6px 0 7px; border: 0; border-radius: var(--r-s);
+  background: transparent; color: var(--tinta2); font: inherit; font-size: var(--f-s); cursor: pointer; }
+.sec-boton > svg { flex: none; color: var(--apagado); }
+.sec-boton:hover, .sec-boton.abierto { background: var(--sup3); }
+.sec-boton:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--azul); }
+.menu-sec { width: 320px; }
+.menu-sec .sec-fila { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: var(--e2); }
+.menu-sec .sec-datos { color: var(--apagado); font-size: var(--f-xs); }
+.menu-sec button.marcado .sec-datos { color: var(--azul-t); }
+.menu-sec .sec-sub { display: flex; align-items: center; gap: var(--e2); }
+.menu-sec .sec-sub > span { flex: 1; }
+.menu-sec .sec-formatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 0 var(--e1) var(--e1) 28px; }
+.menu-sec .sec-formatos button { height: 26px; justify-content: center; padding: 0 4px; font-size: var(--f-xs); color: var(--tinta2); box-shadow: inset 0 0 0 1px var(--linea2); }
+.menu-sec .sec-renombrar { padding: 2px var(--e1) var(--e1); }
+.menu-sec .sec-renombrar .campo { width: 100%; height: 28px; }
+.menu-sec .sec-borrada { color: var(--apagado); }
+
+/* encajar o llenar: dos opciones con su dibujo, del mismo tamaño */
+.enc-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); }
+.enc-op { display: flex; flex-direction: column; align-items: center; gap: var(--e2); padding: var(--e4) var(--e3) var(--e3); border: 0; border-radius: var(--r-l); background: var(--papel);
+  box-shadow: inset 0 0 0 1px var(--linea); cursor: pointer; font: inherit; color: var(--tinta); transition: background 120ms, box-shadow 120ms; }
+.enc-op:hover { background: var(--sup); box-shadow: inset 0 0 0 1px var(--gris-l); }
+.enc-op:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px var(--azul), 0 0 0 2px var(--azul-b); }
+.enc-op b { font-weight: 600; font-size: var(--f-s); }
+.enc-op .etq { text-align: center; line-height: 1.35; }
+.enc-dibujo { position: relative; background: var(--oscuro); border-radius: calc(4px * var(--radio)); overflow: hidden; }
+.enc-dibujo i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, var(--azul-b), var(--verde-c)); border-radius: calc(1px * var(--radio)); }
+.enc-nota { margin: 0; }
+
+/* formato a medida */
+.med-fila { display: flex; align-items: flex-end; gap: var(--e2); }
+.med-fila .exp-campo { flex: 1; }
+.med-x { height: var(--h-m); display: flex; align-items: center; color: var(--apagado); }
+
+/* Cinco destinos con DaVinci Resolve. El diálogo crece a 640 para que quepan sin apretar */
+.dialogo.exp-dialogo { width: 640px; }
+.exp-dialogo .exp-destinos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.exp-dialogo .destino { padding-left: 6px; padding-right: 6px; }
+.exp-resolve { display: flex; gap: var(--e2); align-items: flex-start; padding: var(--e2) var(--e3); border-radius: var(--r-l); background: var(--sup);
+  color: var(--tinta2); font-size: var(--f-s); line-height: 1.45; }
+.exp-resolve > svg { flex: none; margin-top: 2px; color: var(--apagado); }
+.exp-duplicar { align-self: flex-start; margin-top: 6px; }
+/* «Copiar» va junto a lo que copia, no suelto en medio de la fila */
+.exp-opciones .exp-copiar { margin-left: 4px; }

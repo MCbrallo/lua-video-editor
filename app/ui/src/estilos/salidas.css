@@ -1,0 +1,79 @@
+/* ---- salidas: lo que se añade al diálogo de exportar ----
+   Archivo propio. Las fichas son las de base.css. El diálogo crece a 720 y aprieta los huecos a 12 para que, con los
+   ajustes abiertos y un aviso, quepa entero a 1280x650 sin desplazar */
+.dialogo.exp-dialogo.sal-dialogo { width: 720px; }
+.sal-dialogo .dialogo-cuerpo { gap: var(--e3); }
+.sal-dialogo .exp-destinos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sal-dialogo .exp-destinos.sal-portadas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sal-dialogo .destino { height: 70px; padding-top: var(--e2); }
+.sal-dialogo .destino-ico { height: 22px; }
+
+/* arriba: qué sale, la secuencia y varios a la vez, en una fila */
+.sal-arriba { display: flex; align-items: center; gap: var(--e3); min-height: var(--h-m); }
+.sal-que { display: flex; align-items: center; gap: var(--e2); }
+.sal-que .desp { width: 172px; }
+.sal-ayuda { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sal-varios { flex: none; }
+
+/* destinos marcados a la vez: una marca pequeña en la esquina */
+.sal-marca { position: absolute; top: 6px; right: 6px; width: 16px; height: 16px; border-radius: calc(4px * var(--radio)); display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 0 1px var(--linea2); background: var(--papel); color: var(--blanco); }
+.destino.sel .sal-marca { background: var(--azul); box-shadow: none; }
+
+/* un campo con su etiqueta encima */
+.sal-campo { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.sal-campo > .etq { line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sal-campo .desp, .sal-campo .campo { width: 100%; }
+.sal-campo input[type=number] { width: 100%; }
+.sal-dato { height: var(--h-m); display: flex; align-items: center; font-size: var(--f-s); color: var(--tinta); }
+.sal-dato.mal { color: var(--coral-t); }
+
+/* GIF, audio y subtítulos sueltos: un bloque del alto de los destinos */
+.sal-bloque { height: 70px; display: flex; align-items: center; gap: var(--e3); padding: 0 var(--e3); border-radius: var(--r-l); box-shadow: inset 0 0 0 1px var(--linea); }
+.sal-bloque-ico { flex: none; width: 32px; height: 32px; border-radius: var(--r-m); background: var(--azul-p); color: var(--azul); display: flex; align-items: center; justify-content: center; }
+.sal-nota { flex: 1; min-width: 0; font-size: var(--f-xs); color: var(--apagado); line-height: 1.4; }
+
+/* las opciones del vídeo: casillas a la izquierda, subtítulos a la derecha */
+.sal-opciones { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--e4); align-items: start; }
+.sal-subs { display: flex; flex-direction: column; gap: var(--e2); }
+
+/* ajustes a mano: una fila de desplegables */
+.sal-ajustes { display: flex; gap: var(--e2); align-items: flex-end; padding: var(--e2) var(--e3); border-radius: var(--r-l); background: var(--sup); }
+.sal-ajustes .desp:not(.campo) { background-color: var(--papel); }
+.sal-ajustes input.campo { background: var(--papel); }
+.sal-resumen { align-items: center; }
+.sal-plegar { height: 22px; display: inline-flex; align-items: center; gap: 4px; padding: 0 6px 0 2px; margin-right: 2px; border: 0; border-radius: var(--r-s); background: transparent;
+  color: var(--azul-t); font: inherit; font-size: var(--f-xs); font-weight: 500; cursor: pointer; }
+.sal-plegar:hover { background: var(--azul-p); }
+.sal-plegar:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--azul); }
+
+/* portada: la vista a la izquierda y sus controles a la derecha */
+.sal-portada { display: flex; gap: var(--e4); align-items: stretch; height: 150px; }
+.sal-vista { flex: none; height: 100%; max-width: 270px; border-radius: var(--r-m); background: var(--oscuro); overflow: hidden; box-shadow: inset 0 0 0 1px var(--linea); transition: opacity 120ms; }
+.sal-vista img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sal-vista.pintando { opacity: .75; }
+.sal-portada-ctl { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.sal-fila { display: flex; gap: var(--e2); align-items: flex-end; }
+.sal-fila input[type=range] { height: var(--h-m); width: 100%; }
+.sal-cabezal { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+
+/* el aviso del kit con estilos distintos */
+.sal-kitaviso { display: flex; align-items: center; gap: var(--e2); min-height: 34px; padding: 0 var(--e2) 0 var(--e3); border-radius: var(--r-l); background: var(--sup); font-size: var(--f-s); color: var(--tinta2); }
+.sal-kitaviso > svg { flex: none; color: var(--apagado); }
+.sal-kitaviso > span { flex: 1; min-width: 0; }
+.sal-kitaviso .btn.peq { width: auto; padding: 0 10px; background: var(--papel); }
+
+/* el kit en el pie, a la izquierda */
+.sal-kit { display: flex; align-items: center; gap: var(--e2); margin-right: auto; }
+.sal-kit .desp { width: 200px; }
+.sal-kit .campo { width: 180px; }
+.sal-kit .btn.peq { flex: none; }
+
+/* subtítulos en filas con su nombre delante, y el aviso en una fila */
+.sal-linea { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: var(--e2); }
+.sal-linea .desp { width: 100%; }
+.sal-dialogo .exp-opciones .casilla { min-height: 30px; }
+.sal-aviso1 { padding: var(--e1) var(--e2) var(--e1) var(--e3); }
+.sal-aviso1 .exp-aviso { grid-template-columns: 18px minmax(0, 1fr) auto; }
+.sal-aviso1-ico { display: flex; color: var(--arena-t, var(--arena-t2)); }
+.sal-aviso1 .exp-aviso-t { margin-right: 6px; }

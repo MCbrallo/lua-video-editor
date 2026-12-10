@@ -1,0 +1,27 @@
+{
+ "id": "editorial_serif",
+ "version": 1,
+ "descripcion": "Letra con serifa en tono hueso, para frases cortas que aparecen con un fundido.",
+ "fuente": "fonts/EBGaramond-ExtraBold-latin.ttf",
+ "alto_pct": 4.6,
+ "color": "#F2EDE4",
+ "sombra": {
+  "blur": 18,
+  "dy": 4,
+  "alpha": 0.8
+ },
+ "max_ancho_pct": 78,
+ "interlinea": 1.05,
+ "modo": "frase",
+ "posicion_y_pct": 72,
+ "entrada": {
+  "tipo": "fundido",
+  "ms": 140
+ },
+ "anticipo_ms": 40,
+ "agrupar": {
+  "max_palabras": 4,
+  "max_car": 24,
+  "pausa_corte_ms": 300
+ }
+}

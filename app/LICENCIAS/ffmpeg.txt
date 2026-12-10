@@ -1,0 +1,9 @@
+ffmpeg (7/12). Lua lo lleva dentro como programa aparte y no lo enlaza.
+
+Lua llama a ffmpeg y ffprobe por línea de órdenes para importar, hacer proxies, exportar y comprobar lo exportado. El instalador lleva
+en app\ffmpeg la compilación «win64 lgpl shared» de la rama 8.1 que publica BtbN (https://github.com/BtbN/FFmpeg-Builds), sin cambios.
+Es software libre con licencia LGPL 3. El texto está en app\ffmpeg\LICENSE.txt. Su código fuente está en https://ffmpeg.org y el modo de
+compilarla, en el repositorio de BtbN. Se puede cambiar por otra compilación compatible dejándola en app\ffmpeg\bin.
+
+Esa compilación no trae libx264, libx265 ni vidstab, que son GPL. Sin ellas el H.264 por CPU sale con libopenh264 o con el codificador de
+Windows, se estabiliza con OpenCV y el HEVC solo sale con una tarjeta NVIDIA. La copia de trabajo usa el ffmpeg que haya en el PC.

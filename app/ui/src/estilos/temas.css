@@ -1,0 +1,24 @@
+/* Lua · temas. Un tema cambia las variables de base.css y nada más. «prueba» es un oscuro tosco solo
+   para comprobar que no queda nada suelto: con él puesto, cualquier mancha clara es un color que no lee su variable.
+   Los temas de verdad (los finalistas del diseño) vendrán aquí y se elegirán en Preferencias */
+:root[data-tema=prueba] {
+  --fondo: #14191E; --sup: #1B2228; --sup2: #232B32; --sup3: #2B343C; --linea: #2F3943; --linea2: #252E36; --alrededor: #0F1317; --cab: #171D22;
+  --papel: #1F262D; --tinta: #E8EDF1; --tinta2: #BCC6CE; --apagado: #94A0A9; --suave: #8E9AA4; --suave-l: #5E6A74; --tachado: #6E7A84;
+  --linea-f: #3C4752; --gris-casilla: #55616B; --gris-h: #36414B; --gris-l: #3E4954; --gris-l2: #3E4954; --gris-m: #6B7883;
+  --gris-p: #262E35; --gris-p2: #2A333A; --gris-p3: #262E35; --gris-p4: #1A2026;
+  --verde: #5DB58A; --verde-p: #1B2E25; --verde-p2: #22392E; --verde-t: #9AD7B8; --verde-p3: #1D3128; --verde-l: #2E4A3C; --verde-c: #2F5A45;
+  --arena: #3A3123; --arena-t: #E2C48F; --arena2: #352D21; --arena-t2: #E2C48F;
+  --coral: #3D2522; --coral-t: #F0A595; --coral-l: #6B3A31; --coral-o: #F6D5CD; --malva: #2E2838; --malva-t: #CBB9E8;
+  --rojo-p: #3D2523; --rojo-p2: #4A2B28; --rojo-t: #F29C93; --ambar-t: #E9C46A; --azul-t-base: #F4F8FB;
+  --sombra-c: #000000;
+  --med-fondo: #2A333B; --med-marca: #BCC6CE; --med-rejilla: #3E4954; --med-texto: #94A0A9; --med-objetivo: #9CC3E3; --lt-fundido: rgba(0,0,0,.35);
+  --pista-principal-f: #1D3346; --pista-principal-b: #4F86B3; --pista-principal-t: #CFE4F5;
+  --pista-video-f: #1B3632; --pista-video-b: #4E9A8B; --pista-video-t: #CDEDE6;
+  --pista-texto-f: #3A3123; --pista-texto-b: #A8916A; --pista-texto-t: #F0E2C8;
+  --pista-subtitulos-f: #1E3328; --pista-subtitulos-b: #5E9C78; --pista-subtitulos-t: #D3EFDD;
+  --pista-voz-f: #1B3442; --pista-voz-b: #5A9DBF; --pista-voz-t: #D2ECF8;
+  --pista-musica-f: #2D3522; --pista-musica-b: #849A5F; --pista-musica-t: #E2EDCF;
+  --pista-efectos-f: #2C2840; --pista-efectos-b: #8479B5; --pista-efectos-t: #E1DCF5;
+  --pista-ambiente-f: #263036; --pista-ambiente-b: #7E929C; --pista-ambiente-t: #DDE7EC;
+  color-scheme: dark;
+}

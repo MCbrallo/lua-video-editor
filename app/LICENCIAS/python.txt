@@ -1,0 +1,10 @@
+Python incluido en Lua (4/12). Va en app\python.
+
+Python 3.12 embebido, de python.org. Licencia PSF (Python Software Foundation License), que permite usarlo y repartirlo con
+un programa de pago. https://docs.python.org/3/license.html
+
+Librerías puestas dentro con pip, de app\requisitos.txt, todas con licencias que permiten venderlas:
+fastapi, starlette, uvicorn, h11, anyio, idna, click, annotated-types, typing-extensions, typing-inspection (MIT o BSD);
+pydantic y pydantic-core (MIT); numpy (BSD); PyYAML (MIT); websockets (BSD 3); pywebview (BSD 3), bottle (MIT) y
+proxy_tools (BSD); pythonnet (MIT), clr_loader (MIT) y cffi con pycparser (MIT y BSD); opentelemetry-api (Apache 2.0).
+Esto es una lista hecha a mano el 4/12. Antes de repartir hay que generar la de verdad con las licencias de cada paquete.

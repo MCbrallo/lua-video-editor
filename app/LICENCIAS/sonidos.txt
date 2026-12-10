@@ -1,0 +1,8 @@
+Sonidos del banco de Lua (pestaña Sonidos)
+
+Kit de efectos de Wyzowl (github.com/wyzowl/sfx-kit). Licencia CC0 1.0 Universal, con el texto legal en su archivo LICENSE y la frase "Free for any use, commercial or not" en su README. Se puede usar y repartir dentro de un producto de pago y no exige crédito.
+
+Sonidos de interfaz de Kenney (kenney.nl, Interface Sounds 1.0). Licencia CC0 1.0 Universal, indicada en su LICENSE.txt. Mismas condiciones.
+
+Comprobado el 5/12/2026 leyendo los archivos de licencia de los dos paquetes tal como están en el banco. El banco se lee de la carpeta y no está dentro de la instalación de Lua todavía. Si se reparte con Lua, estos dos archivos de licencia van con él.
+Los looks de Lua son procedurales y no usan los LUT de G'MIC, que no tienen archivo de licencia en el banco y por tanto no se reparten.

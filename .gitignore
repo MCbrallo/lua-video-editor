@@ -1,0 +1,10 @@
+node_modules/
+dist/
+app/entorno/
+app/entorno_modelos/
+app/modelos/
+app/local.json
+__pycache__/
+*.pyc
+cache/
+maqueta/

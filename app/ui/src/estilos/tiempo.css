@@ -1,0 +1,39 @@
+/* Lua · editor de curvas, velocidad en curva y migas del clip compuesto */
+
+/* los dos diálogos: una columna de controles y la gráfica, sin desplazamiento a 1280x650 */
+.tc-cuerpo { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: var(--e5); align-items: start; }
+.tc-lado { display: flex; flex-direction: column; gap: var(--e3); min-width: 0; }
+.tc-lado .etq { font-size: var(--f-xs); color: var(--apagado); margin-bottom: 2px; }
+.tc-lado .campo { width: 100%; }
+.tc-par { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); }
+.tc-par .campo { text-align: right; font-variant-numeric: tabular-nums; }
+.tc-dato { font-size: var(--f-xs); color: var(--apagado); line-height: 1.5; min-height: 34px; }
+.tc-dato b { color: var(--tinta); font-weight: 500; }
+.tc-botones { display: flex; flex-direction: column; gap: var(--e1); }
+.tc-botones .btn { justify-content: flex-start; gap: var(--e2); display: flex; align-items: center; }
+
+.tc-grafica { position: relative; border: 1px solid var(--linea); border-radius: var(--r-l); background: var(--papel); overflow: hidden; user-select: none; touch-action: none; }
+.tc-grafica svg { display: block; width: 100%; height: auto; }
+.tc-grafica .rej { stroke: var(--linea); stroke-width: 1; }
+.tc-grafica .rej.cero { stroke: var(--linea2); }
+.tc-grafica .eje { fill: var(--apagado); font-size: var(--f-xxs2); font-variant-numeric: tabular-nums; }
+.tc-grafica .curva { fill: none; stroke: var(--azul); stroke-width: 2; }
+.tc-grafica .curva.otra { stroke: var(--linea2); stroke-width: 1.5; }
+.tc-grafica .relleno { fill: var(--azul); opacity: .06; }
+.tc-grafica .cabezal { stroke: var(--azul); stroke-width: 1; opacity: .45; stroke-dasharray: 3 3; }
+.tc-grafica .clave { fill: var(--blanco); stroke: var(--azul); stroke-width: 1.5; cursor: grab; }
+.tc-grafica .clave.sel { fill: var(--azul); }
+.tc-grafica .clave:hover { stroke-width: 2.5; }
+.tc-grafica .tirador { fill: var(--blanco); stroke: var(--tinta2); stroke-width: 1.25; cursor: grab; }
+.tc-grafica .tirador:hover { stroke: var(--azul); }
+.tc-grafica .brazo { stroke: var(--apagado); stroke-width: 1; }
+.tc-grafica .ref { stroke: var(--linea2); stroke-width: 1; stroke-dasharray: 2 4; }
+.tc-vacio { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 48px;
+  color: var(--apagado); font-size: var(--f-s); line-height: 1.5; pointer-events: none; }
+.tc-pista { font-size: var(--f-xs); color: var(--apagado); margin-top: var(--e2); }
+
+/* migas: dentro de un clip compuesto, de la secuencia de fuera a la de dentro */
+.migas-c { display: flex; align-items: center; gap: 2px; min-width: 0; font-size: var(--f-s); color: var(--apagado); }
+.migas-c .btn { height: var(--h-s); padding: 0 6px; font-size: var(--f-s); }
+.migas-c .aqui { color: var(--tinta); font-weight: 500; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.migas-c .sep { color: var(--suave); display: inline-flex; }

@@ -1,0 +1,32 @@
+{
+ "id": "revelado_bebas",
+ "version": 1,
+ "descripcion": "Letra alta y estrecha. Las palabras aparecen según se dicen, con la última en amarillo.",
+ "fuente": "fonts/estudio/BebasNeue-Regular.ttf",
+ "alto_pct": 7.6,
+ "mayusculas": true,
+ "sin_puntuacion": true,
+ "color": "#FFFFFF",
+ "color_activo": "#FFC93C",
+ "sombra": {
+  "blur": 12,
+  "dy": 6,
+  "alpha": 0.8
+ },
+ "contorno": {
+  "px": 3,
+  "color": "#000000"
+ },
+ "max_ancho_pct": 80,
+ "modo": "revelado",
+ "posicion_y_pct": 60,
+ "entrada": {
+  "tipo": "corte"
+ },
+ "anticipo_ms": 30,
+ "agrupar": {
+  "max_palabras": 4,
+  "max_car": 22,
+  "pausa_corte_ms": 280
+ }
+}

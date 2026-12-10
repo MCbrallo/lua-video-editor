@@ -1,0 +1,8 @@
+Lua · foto en 3D (3/12). Se bajan la primera vez al entorno tools\video\foto3d-env.
+
+MoGe-2 (Ruicheng/moge-2-vitl-normal), Microsoft. MIT License, código y pesos. https://github.com/microsoft/MoGe
+  Saca de una foto su geometría: profundidad, normales y campo de visión.
+LaMa (big-lama), Samsung AI Center. Apache License 2.0. https://github.com/advimman/lama
+  Rellena lo que hay detrás de lo cercano. Se usa con simple-lama-inpainting (Apache License 2.0),
+  https://github.com/enesmsahin/simple-lama-inpainting
+OpenCV, Apache License 2.0. PyTorch, BSD.

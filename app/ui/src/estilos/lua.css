@@ -1,0 +1,73 @@
+/* Lua · los dos modos de color como temas. Los cinco colores de la acción van
+   en cada modo con su tono: en oscuro, más claros, para que se lean sobre las islas: lua-oscuro y lua-claro. Primero las variables
+   de color de cada modo y después la forma de Lua (islas sobre la luz del vídeo, letra ancha para la marca, el tiempo
+   y EXPORTAR). Todo va bajo :root[data-tema^=lua], así el tema de siempre no cambia */
+/* Lua, modo oscuro. Tres cambios sobre el diseño para que el
+   texto pase de 4,5 también con un vídeo blanco detrás: la luz del vídeo a .45 en vez de .62, el velo
+   del centro a .3 en vez de 0, las islas a .78 en vez de .66, y el gris de los datos (--apagado) de #8C95A1 a #A3ACB7 */
+:root[data-tema=lua-oscuro] {
+  --lua-base: #07090C; --lua-isla: rgba(15,18,24,.78); --lua-isla-borde: rgba(255,255,255,.075); --lua-isla-brillo: rgba(255,255,255,.11);
+  --lua-isla-sombra: 0 24px 64px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.35); --lua-isla-fin: rgba(14,17,22,.94); --lua-solida: rgba(255,255,255,.15);
+  --lua-campo: rgba(255,255,255,.065); --lua-campo2: rgba(255,255,255,.11); --lua-filo: rgba(255,255,255,.08);
+  --lua-ambiente: blur(44px) saturate(1.45) brightness(.45); --lua-ambiente-op: 1; --lua-velo: radial-gradient(ellipse 85% 75% at 50% 40%, rgba(7,9,12,.3), rgba(7,9,12,.62));
+  --fase-luz: #F2F5F8; --fase-sombra: rgba(255,255,255,.11); --fase-aro: #5E6772; --lua-halo: #4DA3FF; --lua-sobre-acento: #03111F; --lua-sel-t: #07090C; --lua-sel-t2: #4A5761; --lua-placa: #1B2129; --lua-t4: #5E6772; --lua-ia: #36D67E;
+  --lua-visor-sombra: 0 34px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.09);
+  --fondo: #0F1218; --sup: rgba(255,255,255,.065); --sup2: rgba(255,255,255,.11); --sup3: rgba(255,255,255,.15);
+  --linea: rgba(255,255,255,.08); --linea2: rgba(255,255,255,.055); --alrededor: #05070A; --cab: #0F1218;
+  --papel: #171B22; --tinta: #F2F5F8; --tinta2: #AEB6C0; --apagado: #A3ACB7; --suave: #A3ACB7; --suave-l: #5E6772; --tachado: #5E6772;
+  --acento-atlantico: #4DA3FF; --acento-ria: #3CC7BB; --acento-xeixo: #A3B1C2; --acento-camelia: #F07FAE; --acento-outono: #F59A5C;
+  --azul-t-base: #F4F8FB; --azul-sobre-oscuro: #8CC6FF;
+  --linea-f: rgba(255,255,255,.15); --gris-casilla: #55606B; --gris-h: #333B44; --gris-l: #3A434D; --gris-l2: #3A434D; --gris-m: #6B7682;
+  --gris-p: rgba(255,255,255,.07); --gris-p2: rgba(255,255,255,.09); --gris-p3: rgba(255,255,255,.07); --gris-p4: #12161C;
+  --verde: #36D67E; --verde-p: rgba(54,214,126,.12); --verde-p2: rgba(54,214,126,.2); --verde-t: #36D67E; --verde-p3: rgba(54,214,126,.1);
+  --verde-l: #24573C; --verde-c: #2C6B49; --verde-vivo: #36D67E; --verde-o: #5FE09A; --verde-o2: #5FE09A; --verde-o3: #4CCB86; --verde-g: #4CCB86;
+  --arena: rgba(255,194,77,.13); --arena-t: #FFC24D; --arena2: rgba(255,194,77,.1); --arena-t2: #FFC24D;
+  --coral: rgba(255,77,94,.13); --coral-t: #FF8A95; --coral-f: #E5394B; --coral-fh: #CC2F40; --coral-l: #6E2A33; --coral-o: #FFD5D9;
+  --malva: rgba(167,139,255,.14); --malva-t: #C7B6FF;
+  --rojo: #FF4D5E; --rojo-h: #E8414F; --rojo-t: #FF8A95; --rojo-p: rgba(255,77,94,.12); --rojo-p2: rgba(255,77,94,.2);
+  --ambar: #FFB224; --ambar-t: #FFB224;
+  --sombra-c: #000000;
+  --med-fondo: #1E232A; --med-bien: #36D67E; --med-alto: #FFB224; --med-pico: #FF4D5E; --med-marca: #AEB6C0; --med-lufs: #4DA3FF; --med-objetivo: #8CC6FF;
+  --med-rejilla: #2A3038; --med-texto: #8C95A1; --onda-fuente: #4A6A84; --onda-audio: #3F8F66; --lt-fundido: rgba(0,0,0,.4);
+  --curva-r: #D7766B; --curva-g: #62B07A; --curva-b: #7C9FD8;
+  --pista-principal-f: #153838; --pista-principal-b: #2FD3C2; --pista-principal-t: #B0EEE8;
+  --pista-video-f: #153838; --pista-video-b: #2FD3C2; --pista-video-t: #B0EEE8;
+  --pista-texto-f: #3E3421; --pista-texto-b: #FFC24D; --pista-texto-t: #FFE8BB;
+  --pista-subtitulos-f: #393C41; --pista-subtitulos-b: #E3E8EE; --pista-subtitulos-t: #F4F6F9;
+  --pista-voz-f: #3E2331; --pista-voz-b: #FF6B9D; --pista-voz-t: #FFC7DA;
+  --pista-musica-f: #2D2945; --pista-musica-b: #A78BFF; --pista-musica-t: #DED3FF;
+  --pista-efectos-f: #3E2C22; --pista-efectos-b: #FF9A52; --pista-efectos-t: #FFD9BD;
+  --pista-ambiente-f: #25323D; --pista-ambiente-b: #7FB8D9; --pista-ambiente-t: #CEE4F1;
+  --sombra: 0 1px 2px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.06);
+  --sombra2: 0 24px 64px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 1px rgba(255,255,255,.08);
+  color-scheme: dark;
+}
+/* Lua, modo claro. Tinta 2 y 3 subidas para pasar de 4,5 sobre las islas */
+:root[data-tema=lua-claro] {
+  --lua-base: #E8ECF0; --lua-isla: rgba(255,255,255,.74); --lua-isla-borde: rgba(23,35,44,.07); --lua-isla-brillo: rgba(255,255,255,.9);
+  --lua-isla-sombra: 0 18px 50px rgba(23,35,44,.14), 0 2px 6px rgba(23,35,44,.07); --lua-isla-fin: rgba(246,248,250,.97); --lua-solida: #FFFFFF;
+  --lua-campo: rgba(23,35,44,.08); --lua-campo2: rgba(23,35,44,.115); --lua-filo: rgba(23,35,44,.1);
+  --lua-ambiente: blur(48px) saturate(1.35) brightness(1.45) contrast(.8); --lua-ambiente-op: .6;
+  --lua-velo: radial-gradient(ellipse 85% 75% at 50% 40%, rgba(246,248,250,.52), rgba(236,240,244,.66));
+  --fase-luz: #47555F; --fase-sombra: rgba(23,35,44,.07); --fase-aro: rgba(23,35,44,.4); --lua-halo: #3D8EFF; --lua-sobre-acento: #FFFFFF; --lua-sel-t: #17232C; --lua-sel-t2: #4A5761; --lua-tesela: #0B0F14; --lua-placa: #FFFFFF; --lua-t4: #8E9AA3; --lua-ia: #178A50;
+  --lua-visor-sombra: 0 26px 70px rgba(23,35,44,.28), 0 0 0 1px rgba(23,35,44,.08);
+  --fondo: #F7F9FA; --sup: rgba(23,35,44,.06); --sup2: rgba(23,35,44,.1); --sup3: rgba(23,35,44,.14);
+  --linea: rgba(23,35,44,.1); --linea2: rgba(23,35,44,.06); --alrededor: #DCE2E7; --cab: #F7F9FA;
+  --papel: #FFFFFF; --tinta: #17232C; --tinta2: #364650; --apagado: #4A5761; --suave: #4A5761; --suave-l: #8E9AA3; --tachado: #8E9AA3;
+  --acento-atlantico: #1666D8; --acento-ria: #0E7C72; --acento-xeixo: #4B5A6B; --acento-camelia: #B0306A; --acento-outono: #B4541A;
+  --verde: #178A50; --verde-p: #E6F4EC; --verde-p2: #D2EBDD; --verde-t: #176744; --verde-vivo: #178A50;
+  --arena-t: #81550F; --arena-t2: #81550F; --ambar: #B86E00; --ambar-t: #81550F;
+  --rojo: #DC2F42; --rojo-h: #C02739; --rojo-t: #992B3B; --coral-f: #DC2F42; --coral-fh: #C02739; --coral-t: #992B3B;
+  --med-bien: #178A50; --med-alto: #B86E00; --med-pico: #DC2F42; --med-lufs: #1666D8; --med-objetivo: #1257B8;
+  --curva-r: #A03E35; --curva-g: #2F6841; --curva-b: #345A99;
+  --pista-principal-f: #D8EFED; --pista-principal-b: #0E9C8E; --pista-principal-t: #116E69;
+  --pista-video-f: #D8EFED; --pista-video-b: #0E9C8E; --pista-video-t: #116E69;
+  --pista-texto-f: #F6EBD6; --pista-texto-b: #C98500; --pista-texto-t: #856011;
+  --pista-subtitulos-f: #E4E6E7; --pista-subtitulos-b: #56626C; --pista-subtitulos-t: #3E4A54;
+  --pista-voz-f: #F9E0E9; --pista-voz-b: #DB3F74; --pista-voz-t: #913459;
+  --pista-musica-f: #E9E3FB; --pista-musica-b: #7552E8; --pista-musica-t: #5140A1;
+  --pista-efectos-f: #F5E5D9; --pista-efectos-b: #C25E12; --pista-efectos-t: #81481C;
+  --pista-ambiente-f: #DFEAF0; --pista-ambiente-b: #3A7CA0; --pista-ambiente-t: #2D5A74;
+  --sombra: 0 1px 2px rgba(23,35,44,.08), 0 0 0 1px rgba(23,35,44,.05);
+  --sombra2: 0 18px 50px rgba(23,35,44,.18), 0 2px 6px rgba(23,35,44,.08), 0 0 0 1px rgba(23,35,44,.07);
+}

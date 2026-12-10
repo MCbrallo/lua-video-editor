@@ -1,0 +1,244 @@
+/* Lua · línea de tiempo. Dueño: línea. Barra de 34, regla de 22, cabeceras de 132, clips con radio 5 */
+.lt { border-top: 1px solid var(--linea); display: grid; grid-template-rows: minmax(34px, auto) 10px 22px minmax(0, 1fr); min-height: 0; position: relative; background: var(--fondo); }
+.lt.arrastrando, .lt.arrastrando * { cursor: grabbing; }
+
+/* ------------------------------------------------ barra de herramientas */
+.lt .herr { display: flex; align-items: center; gap: var(--e1); padding: 0 var(--e2); border-bottom: 1px solid var(--linea2); min-width: 0; }
+.lt .herr .derecha { margin-left: auto; display: flex; align-items: center; gap: var(--e1); }
+.lt .segm { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--r-m); background: var(--sup2); flex: none; }
+.lt .segm .btn { height: 22px; width: 26px; padding: 0; border-radius: var(--r-s); color: var(--apagado); }
+.lt .segm .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--papel) 60%, transparent); color: var(--tinta); }
+.lt .segm .btn.activo, .lt .segm .btn.activo:hover:not(:disabled) { background: var(--papel); color: var(--azul); box-shadow: 0 1px 2px color-mix(in srgb, var(--sombra-c) 12%, transparent), 0 0 0 .5px color-mix(in srgb, var(--sombra-c) 8%, transparent); }
+.lt .herr .tiempo { margin-left: var(--e2); font-size: var(--f-m); font-weight: 500; color: var(--azul); letter-spacing: .01em; }
+.lt .herr input.zoom { width: 88px; }
+
+/* ------------------------------------------------ regla */
+.lt .regla-fila, .lt .cuerpo { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 0; }
+.lt .esquina { background: var(--cab); border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); display: flex; align-items: center; padding: 0 2px; min-width: 0; }
+.lt .regla { position: relative; overflow: hidden; border-bottom: 1px solid var(--linea); cursor: pointer; background: var(--fondo); }
+.lt .regla-mov { position: absolute; inset: 0; }
+.lt .regla i { position: absolute; bottom: 0; width: 1px; height: 4px; background: var(--linea-f); pointer-events: none; }
+.lt .regla i.may { height: 8px; background: var(--gris-sobre-oscuro); }
+.lt .regla span { position: absolute; top: 2px; margin-left: 4px; font-size: var(--f-xxs); line-height: 12px; color: var(--apagado); white-space: nowrap; pointer-events: none; }
+.lt .regla .marca { position: absolute; bottom: 0; width: 9px; height: 10px; margin-left: -4px; background: var(--ambar2); cursor: pointer; z-index: 2;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); }
+.lt .regla .marca:hover { background: var(--naranja2); }
+.lt .cabezal-asa { position: absolute; top: 0; bottom: 0; width: 11px; margin-left: -5px; pointer-events: none; z-index: 3; }
+.lt .cabezal-asa svg { display: block; fill: var(--azul); filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--sombra-c) 20%, transparent)); }
+.lt .cabezal-asa::after { content: ''; position: absolute; left: 5px; top: 12px; bottom: 0; width: 1px; background: var(--azul); }
+
+/* ------------------------------------------------ cabeceras de pista */
+.lt .cabeceras { display: flex; flex-direction: column; border-right: 1px solid var(--linea); background: var(--cab); overflow: hidden; min-height: 0; }
+.cab-p { display: flex; align-items: center; gap: 5px; padding: 0 4px 0 0; border-bottom: 1px solid var(--linea2); flex: none; position: relative; min-width: 0; }
+.cab-p .color { width: 3px; align-self: stretch; margin: 3px 0 3px 6px; border-radius: calc(2px * var(--radio)); flex: none; }
+.cab-p .nom { flex: 1; min-width: 0; font-size: var(--f-s); font-weight: 500; color: var(--tinta2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
+.cab-p.principal .nom { color: var(--tinta); font-weight: 600; }
+.cab-p.apagada .nom { color: var(--suave); }
+.cab-p .renombrar { flex: 1; min-width: 0; height: 20px; font-size: var(--f-s); padding: 0 4px; }
+.cab-p .botones { display: flex; align-items: center; gap: 0; flex: none; }
+.cab-p .btn.mini { width: 20px; height: 20px; color: var(--suave); border-radius: var(--r-s); }
+.cab-p .btn.mini:hover:not(:disabled) { color: var(--tinta2); background: var(--sup2); }
+.cab-p .btn.mini.on, .cab-p .btn.mini.on:hover:not(:disabled) { background: var(--coral); color: var(--coral-t); }
+.cab-p .botones .btn.mini:nth-child(2).on, .cab-p .botones .btn.mini:nth-child(2).on:hover:not(:disabled) { background: var(--arena); color: var(--arena-t); }
+.cab-p.baja .btn.mini { height: 18px; }
+.lt .mas-pista { height: 18px; padding: 0 6px; gap: 3px; font-size: var(--f-xs); color: var(--apagado); border-radius: var(--r-s); }
+
+/* ------------------------------------------------ carriles */
+.carriles { position: relative; overflow: auto; min-height: 0; }
+.carriles::-webkit-scrollbar { width: 0; height: 8px; }
+.carriles::-webkit-scrollbar-thumb { border-width: 2px; }
+.carriles .contenido { position: relative; min-height: 100%; }
+.carril { position: relative; border-bottom: 1px solid var(--linea2); }
+.carril.principal { background: var(--gris-p4); }
+.carril.destino { background: var(--azul-p); }
+.carril.bloq { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--tinta) 3.5%, transparent) 6px 12px); }
+.carril.bloq .clip { cursor: not-allowed; }
+.carril-pie { position: relative; }
+
+/* clips */
+.clip { position: absolute; top: 2px; bottom: 2px; border: 1px solid; border-radius: var(--r-s); overflow: hidden; cursor: default; font-size: var(--f-xs);
+  transition: box-shadow var(--t-rapida), opacity var(--t-rapida); }
+.clip .tira { position: absolute; inset: 0; background-repeat: repeat-x; background-size: var(--tw) 100%; background-position: left center; }
+.clip .tira::after { content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(var(--tw) - 1px), color-mix(in srgb, var(--papel) 70%, transparent) calc(var(--tw) - 1px) var(--tw)); }
+.clip svg.onda, .clip svg.fundidos { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.clip svg.fundidos { z-index: 1; }
+.clip .placa { position: absolute; top: 2px; left: 3px; max-width: calc(100% - 8px); height: 16px; display: inline-flex; align-items: center; gap: 4px; padding: 0 5px;
+  border-radius: calc(3px * var(--radio)); background: color-mix(in srgb, var(--papel) 88%, transparent); color: var(--tinta); font-weight: 500; line-height: 1; pointer-events: none; z-index: 2; min-width: 0; }
+.clip .placa .nom-c { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.clip .placa .dur { color: var(--apagado); font-weight: 400; flex: none; }
+.clip .placa .enl { display: inline-flex; color: var(--apagado); flex: none; }
+.clip.audio .placa { background: color-mix(in srgb, var(--papel) 78%, transparent); }
+.clip.texto .placa { top: 50%; transform: translateY(-50%); background: transparent; color: inherit; padding: 0 3px; }
+.clip.texto .placa svg { opacity: .7; }
+.clip.estrecho .placa { padding: 0 3px; }
+.clip.sel { border-color: var(--azul) !important; box-shadow: 0 0 0 1px var(--azul); z-index: 2; }
+.clip.sel .placa { background: var(--azul); color: var(--blanco); }
+.clip.sel .placa .dur, .clip.sel .placa .enl { color: color-mix(in srgb, var(--blanco) 75%, transparent); }
+.clip.texto.sel .placa { background: transparent; color: var(--azul-t); }
+.clip.texto.sel .placa .dur { color: var(--apagado); }
+.clip.enlazado { border-color: var(--azul-b) !important; box-shadow: 0 0 0 1px var(--azul-b); }
+.clip.arrastrando { opacity: .92; z-index: 5; box-shadow: var(--sombra2); }
+.clip.sel.arrastrando { box-shadow: 0 0 0 1px var(--azul), var(--sombra2); }
+.clip.oculto { opacity: .45; }
+
+/* bordes de recorte: una barra fina que aparece al pasar el ratón y se vuelve azul en el borde */
+.clip .borde { position: absolute; top: 0; bottom: 0; width: 8px; cursor: ew-resize; z-index: 3; }
+.clip.estrecho .borde { width: 5px; }
+.clip .borde.ini { left: 0; }
+.clip .borde.fin { right: 0; }
+.clip .borde::after { content: ''; position: absolute; top: 3px; bottom: 3px; width: 3px; border-radius: calc(2px * var(--radio)); background: color-mix(in srgb, var(--tinta) 42%, transparent); opacity: 0; transition: opacity var(--t-rapida); }
+.clip .borde.ini::after { left: 1px; }
+.clip .borde.fin::after { right: 1px; }
+.clip:hover .borde::after { opacity: 1; }
+.clip .borde:hover::after, .clip.sel .borde::after { background: var(--azul); opacity: 1; }
+.lt.arrastrando .clip:not(.arrastrando) .borde::after { opacity: 0; }
+
+/* asas de fundido en las esquinas de arriba del audio */
+.clip .asa-f { position: absolute; top: 1px; width: 9px; height: 9px; border-radius: 50%; background: var(--papel); box-shadow: 0 0 0 1px var(--bd), 0 1px 2px color-mix(in srgb, var(--sombra-c) 25%, transparent);
+  cursor: ew-resize; z-index: 4; opacity: 0; transition: opacity var(--t-rapida); }
+.clip .asa-f.ini { margin-left: 2px; }
+.clip .asa-f.fin { margin-right: 2px; }
+.clip:hover .asa-f, .clip.sel .asa-f { opacity: 1; }
+.clip .asa-f:hover { box-shadow: 0 0 0 1.5px var(--azul), 0 1px 2px color-mix(in srgb, var(--sombra-c) 25%, transparent); }
+
+/* cabezal, imán, guía de la cuchilla y marcadores */
+.lt .cabezal { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--azul); pointer-events: none; z-index: 10; }
+.lt .iman { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ambar2); pointer-events: none; z-index: 9; }
+.lt .iman::before { content: ''; position: absolute; top: 0; left: -3px; width: 7px; height: 7px; background: var(--ambar2); transform: rotate(45deg) translate(-2px, -2px); }
+.lt .guia { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--coral-f); pointer-events: none; z-index: 9; }
+.lt .marca-l { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--ambar2) 45%, transparent); pointer-events: none; z-index: 1; }
+.lt.cuchilla .clip, .lt.cuchilla .carril { cursor: crosshair; }
+.lt.cuchilla .clip .borde, .lt.cuchilla .clip .asa-f { display: none; }
+
+.lt .lt-vacio { position: absolute; left: 0; right: 0; top: 0; bottom: 8px; display: flex; align-items: center; justify-content: center; gap: var(--e2);
+  color: var(--suave); font-size: var(--f-s); pointer-events: none; }
+
+/* etiqueta que sigue al ratón al mover, recortar o fundir */
+.lt-etq { position: fixed; z-index: 80; pointer-events: none; display: flex; gap: var(--e2); align-items: center; height: 22px; padding: 0 8px; border-radius: var(--r-s);
+  background: var(--tinta); color: var(--blanco); font-size: var(--f-xs); font-weight: 500; white-space: nowrap; box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--sombra-c) 40%, transparent); }
+.lt-etq .d { color: var(--gris-m); font-weight: 400; }
+
+/* borde de arriba para cambiar el alto de la línea de tiempo */
+.asa-lt { position: absolute; left: 0; right: 0; top: -4px; height: 8px; cursor: row-resize; z-index: 20; }
+.asa-lt:hover { background: linear-gradient(transparent 3px, var(--azul-b) 3px, var(--azul-b) 5px, transparent 5px); }
+
+/* menú del clip: los grupos se separan con una línea dibujada, sin elementos de más entre los botones */
+.menu-clip > button:nth-child(3), .menu-clip > button:nth-child(6) { margin-top: 9px; position: relative; overflow: visible; }
+.menu-clip > button:nth-child(3)::before, .menu-clip > button:nth-child(6)::before { content: ''; position: absolute; left: -4px; right: -4px; top: -5px; height: 1px; background: var(--linea2); }
+
+/* diálogo de atajos: tres columnas, filas de 22 */
+.dlg-atajos .at-cuerpo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e4) var(--e5); }
+.dlg-atajos .at-col { display: flex; flex-direction: column; gap: var(--e4); min-width: 0; }
+.dlg-atajos .at-grupo { display: flex; flex-direction: column; }
+.dlg-atajos .at-grupo h3 { margin: 0 0 var(--e1); }
+.dlg-atajos .at-fila { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); height: 22px; color: var(--tinta2); border-bottom: 1px solid var(--linea2); }
+.dlg-atajos .at-fila:last-child { border-bottom: 0; }
+.dlg-atajos .at-teclas { display: inline-flex; align-items: center; gap: 3px; flex: none; }
+.dlg-atajos .at-combo { display: inline-flex; align-items: center; gap: 2px; }
+.dlg-atajos .at-combo .o { color: var(--suave); font-size: var(--f-xs); margin: 0 3px; }
+.dlg-atajos kbd { height: 17px; min-width: 17px; justify-content: center; padding: 0 4px; }
+
+/* entrada y salida */
+.lt .regla .rango { position: absolute; top: 0; height: 4px; background: var(--azul-b); border-radius: 0 0 calc(2px * var(--radio)) calc(2px * var(--radio)); z-index: 1; }
+.lt .fuera-rango { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--tinta) 4.5%, transparent); pointer-events: none; z-index: 8; }
+
+/* alto de una pista: el borde de abajo de su cabecera */
+.cab-p .asa-p { position: absolute; left: 0; right: 0; bottom: -3px; height: 6px; cursor: row-resize; z-index: 2; }
+.cab-p .asa-p:hover { background: linear-gradient(transparent 2px, var(--azul-b) 2px, var(--azul-b) 4px, transparent 4px); }
+.cab-p .btn.mini.solo, .cab-p .btn.mini.solo:hover:not(:disabled) { background: var(--verde-p2); color: var(--verde-t); font-size: var(--f-xxs); font-weight: 600; }
+
+/* clip desactivado (V): se queda pero no se ve ni se oye */
+.clip.desactivado { opacity: .5; filter: grayscale(1); }
+.clip.desactivado::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--tinta) 12%, transparent) 5px 6px); }
+
+/* color de la pista y de los marcadores en sus menús */
+.menu .colores { display: flex; gap: 6px; padding: 2px var(--e2) 6px; }
+.menu .colores .muestra { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 1.5px solid; cursor: pointer; flex: none; }
+.menu .colores .muestra:hover { transform: scale(1.1); }
+.menu .colores .muestra.elegida { box-shadow: 0 0 0 2px var(--papel), 0 0 0 3.5px var(--azul); }
+.menu .punto-m { width: 10px; height: 10px; border-radius: calc(3px * var(--radio)); flex: none; margin: 0 2px; }
+
+/* bloques de subtítulos: uno por bloque compilado, con su texto */
+.bloque-sub { position: absolute; top: 3px; bottom: 4px; border: 0; border-left: 1.5px solid; border-radius: calc(2px * var(--radio)); overflow: hidden; white-space: nowrap;
+  font-size: var(--f-xs); line-height: 1; display: flex; align-items: center; padding: 0 4px; cursor: pointer; }
+.bloque-sub > span { overflow: hidden; text-overflow: ellipsis; text-transform: none; }
+.bloque-sub.dentro { filter: brightness(.93); font-weight: 600; }
+.bloque-sub.oculto { opacity: .45; }
+
+/* compases y final real de la música */
+.compases { position: absolute; inset: 0; pointer-events: none; }
+.compases i { position: absolute; bottom: 2px; width: 1px; height: 5px; background: currentColor; opacity: .45; }
+.compases i.golpe { height: 3px; opacity: .28; }
+.compases .fin-real { position: absolute; top: 2px; bottom: 2px; width: 2px; border-radius: calc(1px * var(--radio)); background: var(--verde); }
+.curva-vol { position: absolute; left: 0; top: 1px; pointer-events: none; overflow: visible; }
+.curva-vol polyline { fill: none; stroke: var(--naranja); stroke-width: 1.5; stroke-linejoin: round; opacity: .9; }
+
+/* ------------------------------------------------ paneles plegables (LineaPaneles, Alt+1 y Alt+2) */
+.medio.sin-biblio { grid-template-columns: minmax(0, 1fr) clamp(300px, 20vw, 360px); }
+.medio.sin-insp { grid-template-columns: clamp(304px, 21vw, 380px) minmax(0, 1fr); }
+.medio.sin-biblio.sin-insp { grid-template-columns: minmax(0, 1fr); }
+.medio.sin-biblio > .biblio, .medio.sin-insp > .inspector { display: none; }
+.paneles-b { display: inline-flex; gap: 2px; margin-right: var(--e1); }
+.paneles-b .btn { color: var(--apagado); }
+.paneles-b .btn.activo { color: var(--tinta2); }
+
+/* ------------------------------------------------ línea: minimapa, marcadores, recuadro, copias, destino */
+.minimapa-fila { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 0; }
+.minimapa-fila .esq { background: var(--cab); border-right: 1px solid var(--linea); }
+.minimapa { position: relative; overflow: hidden; background: var(--sup); cursor: pointer; }
+.minimapa.todo { cursor: default; }
+.minimapa i { position: absolute; border-radius: calc(1px * var(--radio)); opacity: .75; pointer-events: none; }
+.minimapa .zona { position: absolute; top: 0; bottom: 0; border: 1px solid var(--azul-b); border-radius: calc(3px * var(--radio)); background: color-mix(in srgb, var(--azul) 8%, transparent); }
+.minimapa:hover .zona { border-color: var(--azul); }
+.minimapa .cab { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--azul); pointer-events: none; }
+
+.lt .regla .marca-tramo { position: absolute; bottom: 0; height: 3px; opacity: .55; border-radius: calc(1px * var(--radio)); pointer-events: none; z-index: 1; }
+.lt .regla .marca-fin { position: absolute; bottom: 0; width: 5px; height: 8px; margin-left: -3px; border-radius: calc(1px * var(--radio)); cursor: ew-resize; z-index: 2; opacity: .85; }
+.lt .regla .marca-n { position: absolute; top: auto; bottom: 1px; margin-left: 0; font-size: var(--f-xxs); line-height: 11px; color: var(--tinta2); background: var(--fondo); padding: 0 3px; border-radius: calc(2px * var(--radio));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; z-index: 1; }
+.lt .regla .marca-nombre { position: absolute; top: 1px; height: 19px; width: 180px; padding: 0 6px; font: inherit; font-size: var(--f-xs); color: var(--tinta);
+  border: 1px solid var(--azul); border-radius: var(--r-s); outline: none; background: var(--papel); box-shadow: var(--sombra); z-index: 5; }
+.lt .marca-banda { position: absolute; top: 0; bottom: 0; opacity: .07; pointer-events: none; z-index: 0; }
+.lt .recuadro { position: absolute; border: 1px solid var(--azul); background: color-mix(in srgb, var(--azul) 8%, transparent); border-radius: calc(2px * var(--radio)); pointer-events: none; z-index: 11; }
+.clip.fantasma { opacity: .55; border-style: dashed; pointer-events: none; z-index: 3; box-shadow: 0 0 0 1px var(--azul-b); }
+
+/* pista de destino de insertar y sobrescribir: la barra de color se ensancha y la cabecera se tiñe un poco */
+.cab-p { cursor: pointer; }
+.cab-p.destino-ins { background: var(--azul-p); }
+.cab-p.destino-ins .color { width: 4px; box-shadow: 0 0 0 1px var(--azul-b); }
+
+.lt .herr .marcha { margin-left: var(--e2); font-size: var(--f-xs); font-weight: 600; color: var(--azul); white-space: nowrap; }
+.lt .lista-marcas { gap: 3px; padding: 0 5px; color: var(--apagado); }
+.lt .lista-marcas .num { font-size: var(--f-xs); min-width: 8px; text-align: center; }
+.menu-marcas { max-height: 320px; overflow-y: auto; }
+.menu-marcas .lm-vacio { padding: 6px 10px 8px; font-size: var(--f-xs); color: var(--apagado); max-width: 260px; }
+/* inspector de varios clips (LineaVarios): el mismo margen que el cuerpo de una sección */
+.varios-p { padding: var(--e1) var(--e3) var(--e2); display: flex; flex-direction: column; gap: 2px; }
+/* marca de multicámara en la placa del clip: el icono de las cámaras y el ángulo que se ve */
+.clip .placa .enl.mc { gap: 2px; color: var(--azul-t); font-size: var(--f-xxs); font-weight: 600; }
+.clip.sel .placa .enl.mc { color: var(--blanco); }
+.clip .placa.placa-mini { padding: 0 2px; left: 50%; transform: translateX(-50%); max-width: none; }
+/* franja de revisión: 4 px pegados abajo de la regla */
+.lt .franja-rev { position: absolute; bottom: 0; height: 4px; background: var(--sup3); z-index: 1; border-radius: calc(1px * var(--radio)); }
+.lt .franja-rev b { position: absolute; top: 0; bottom: 0; border-radius: calc(1px * var(--radio)); cursor: pointer; }
+.lt .franja-rev b.aviso { background: var(--ambar2); }
+.lt .franja-rev b.error { background: var(--coral-f, var(--rojo3)); }
+.lt .franja-rev b:hover { top: -2px; }
+.lt .franja-rev { height: 3px; }
+.lt .regla i { bottom: 3px; }
+
+/* Los clips de una propuesta que aún no está aceptada */
+.clip.fantasma { border-style: dashed !important; border-width: 1.5px; opacity: .55; }
+
+/* El cabezal va en su propia capa y se mueve con transform. Con left, cada fotograma repintaba los
+   carriles enteros (en 1 h, 3.000 clips) y el hilo de la página se iba en pintar */
+.lt .cabezal, .lt .cabezal-asa { left: 0; will-change: transform; }
+.minimapa .cab { left: 0; will-change: transform; }
+
+/* Lo que se arrastra desde la biblioteca, dibujado donde caerá (ya pegado con el imán), y el clip al que irá un
+   efecto. Como el hueco que enseñan CapCut o Premiere antes de soltar */
+.lt .caera { position: absolute; top: 3px; bottom: 3px; border-radius: calc(6px * var(--radio)); pointer-events: none; z-index: 8;
+  background: color-mix(in srgb, var(--azul) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--azul); }
+.lt .clip.objetivo { box-shadow: 0 0 0 2px var(--azul), 0 0 12px color-mix(in srgb, var(--azul) 55%, transparent); z-index: 7; }

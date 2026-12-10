@@ -1,0 +1,36 @@
+{
+ "id": "anton_impacto",
+ "version": 1,
+ "descripcion": "Letra enorme y estrecha, para una o dos palabras, con contorno grueso y acento verde lima.",
+ "fuente": "fonts/estudio/Anton-Regular.ttf",
+ "alto_pct": 7.2,
+ "mayusculas": true,
+ "sin_puntuacion": true,
+ "color": "#FFFFFF",
+ "color_activo": "#B6FF3B",
+ "escala_activa": 1.08,
+ "contorno": {
+  "px": 7,
+  "color": "#000000"
+ },
+ "sombra": {
+  "blur": 6,
+  "dy": 8,
+  "alpha": 0.6
+ },
+ "max_ancho_pct": 82,
+ "interlinea": 0.95,
+ "posicion_y_pct": 60,
+ "entrada": {
+  "tipo": "pop",
+  "de": 0.8,
+  "pico": 1.06,
+  "ms": 180
+ },
+ "anticipo_ms": 40,
+ "agrupar": {
+  "max_palabras": 2,
+  "max_car": 12,
+  "pausa_corte_ms": 200
+ }
+}

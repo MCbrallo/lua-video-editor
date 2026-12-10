@@ -1,0 +1,38 @@
+{
+ "id": "caja_resalte",
+ "version": 1,
+ "descripcion": "Una caja de color detrás de la palabra que se dice. Se lee bien sobre fondos cargados.",
+ "fuente": "fonts/estudio/Montserrat-ExtraBold.ttf",
+ "alto_pct": 4.8,
+ "mayusculas": true,
+ "sin_puntuacion": true,
+ "color": "#FFFFFF",
+ "caja_activa": {
+  "color": "#6C2BD9",
+  "radio": 16,
+  "pad": [
+   16,
+   6
+  ]
+ },
+ "escala_activa": 1.06,
+ "sombra": {
+  "blur": 10,
+  "dy": 5,
+  "alpha": 0.7
+ },
+ "max_ancho_pct": 80,
+ "posicion_y_pct": 62,
+ "entrada": {
+  "tipo": "pop",
+  "de": 0.9,
+  "pico": 1.03,
+  "ms": 160
+ },
+ "anticipo_ms": 40,
+ "agrupar": {
+  "max_palabras": 3,
+  "max_car": 18,
+  "pausa_corte_ms": 250
+ }
+}

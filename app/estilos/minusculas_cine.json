@@ -1,0 +1,29 @@
+{
+ "id": "minusculas_cine",
+ "version": 1,
+ "descripcion": "Minúsculas sobrias. La palabra que se dice pasa de fina a negrita, sin colores ni contorno.",
+ "fuente": "fonts/estudio/Montserrat-Medium.ttf",
+ "fuente_activa": "fonts/estudio/Montserrat-ExtraBold.ttf",
+ "alto_pct": 4.4,
+ "minusculas": true,
+ "sin_puntuacion": true,
+ "color": "#FFFFFF",
+ "opacidad_inactiva": 0.82,
+ "sombra": {
+  "blur": 16,
+  "dy": 4,
+  "alpha": 0.85
+ },
+ "max_ancho_pct": 80,
+ "posicion_y_pct": 64,
+ "entrada": {
+  "tipo": "fundido",
+  "ms": 120
+ },
+ "anticipo_ms": 30,
+ "agrupar": {
+  "max_palabras": 4,
+  "max_car": 24,
+  "pausa_corte_ms": 300
+ }
+}

@@ -1,0 +1,10 @@
+El motor de los modelos (8/12). Va en app\python y lo usan quitar el fondo, seguir, estabilizar, igualar el color y ampliar fotos.
+
+onnxruntime-directml, MIT. Microsoft. https://github.com/microsoft/onnxruntime
+  Su licencia y los avisos de terceros van en app\python\Lib\site-packages\onnxruntime. Viene con el envío de datos de uso a Windows
+  encendido. Lua lo apaga al arrancar (servidor\motor.py).
+DirectML.dll, de Microsoft, con sus propios términos. https://www.nuget.org/packages/Microsoft.AI.DirectML/1.15.4/License
+  Dejan repartirla dentro de una aplicación hecha con herramientas y marcos de aprendizaje automático, solo en Windows y Xbox, sin quitar sus avisos y sin venderla suelta.
+  Pendiente antes de vender: que alguien que sepa lea el texto entero.
+OpenCV (opencv-python-headless), Apache 2.0 y MIT. https://github.com/opencv/opencv-python
+  Sin la librería de ffmpeg que trae, que Lua no usa. Los avisos de terceros van en app\python\Lib\site-packages\cv2.

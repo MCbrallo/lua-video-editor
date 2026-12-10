@@ -1,0 +1,13 @@
+Transcribir la voz (8/12). El programa va en app\voz y los modelos se bajan cuando se usan (app\componentes.json).
+
+whisper.cpp y ggml, MIT. Georgi Gerganov y otros. https://github.com/ggml-org/whisper.cpp
+  Compilado con Vulkan y con nuestra puerta (herramientas\voz\escribir.cpp). Su licencia va en app\voz\LICENCIA_whisper.cpp.txt.
+Whisper large v3 turbo y Whisper small, MIT y Apache 2.0. OpenAI. https://github.com/openai/whisper
+  En el formato de whisper.cpp, de https://huggingface.co/ggerganov/whisper.cpp
+Whisper large v3 turbo en gallego, Apache 2.0. Proxecto Nós, Universidade de Santiago de Compostela. https://huggingface.co/proxectonos/whisper-large-v3-turbo-gl-v1.0
+  Pasado al formato de whisper.cpp y a 5 bits (herramientas\voz\a_ggml.py).
+Los alineadores de español e inglés, Apache 2.0. Jonatas Grosman. https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-spanish y https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-english
+El alineador de gallego, Apache 2.0. Proxecto Nós. https://huggingface.co/proxectonos/Nos_ASR-wav2vec2-large-xlsr-53-gl-with-lm
+  Los tres pasados a ONNX y a 8 bits (herramientas\voz\alineador.py y achicar.py). Salen de XLSR 53 de Meta, Apache 2.0.
+Silero VAD, MIT. https://github.com/snakers4/silero-vad
+msvcp140.dll, msvcp140_1.dll, vcruntime140.dll y vcruntime140_1.dll, de Microsoft. Son de su lista de archivos que se pueden repartir con un programa hecho con Visual Studio.

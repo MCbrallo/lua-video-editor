@@ -1,0 +1,11 @@
+Lua · los modelos. Quitar el fondo se baja cuando hace falta de https://github.com/MCbrallo/lua-componentes, con sus licencias. Los demás van en el instalador.
+
+MODNet (portrait matting), Apache License 2.0. Zhanghan Ke y otros. https://github.com/ZHKKKe/MODNet
+  Pesos en ONNX: https://huggingface.co/Xenova/modnet (Apache 2.0)
+BiRefNet lite, MIT License. Peng Zheng y otros. https://github.com/ZhengPeng7/BiRefNet
+  Pesos en ONNX: https://huggingface.co/onnx-community/BiRefNet_lite-ONNX (MIT). Lua usa los mismos pesos en 16 bits con el grafo reescrito (herramientas\modelos\fondo_fino.py)
+Practical-RIFE 4.25, MIT License. hzwer. https://github.com/hzwer/Practical-RIFE
+  Copia de los pesos: https://huggingface.co/Bash2X/RIFE-Models (MIT). La red (IFNet_HDv3.py, RIFE_HDv3.py) viene con los pesos.
+ViT tracker (object_tracking_vittrack_2023sep, en el instalador), Apache License 2.0. OpenCV Zoo. https://github.com/opencv/opencv_zoo
+OpenCV (CSRT, flujo óptico), Apache License 2.0.
+ffmpeg (deflicker, hqdn3d, nlmeans, vidstab): se usa como programa aparte, no se enlaza.

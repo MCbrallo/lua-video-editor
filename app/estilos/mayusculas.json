@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "fuente": "fonts/estudio/Montserrat-Bold.ttf",
+ "fuente_activa": "fonts/estudio/Montserrat-Black.ttf",
+ "alto_pct": 5.0,
+ "sin_puntuacion": true,
+ "color": "#FFFFFF",
+ "opacidad_inactiva": 0.9,
+ "color_enfasis": "#FFC94A",
+ "escala_enfasis": 1.08,
+ "contorno": {
+  "px": 2,
+  "color": "#000000"
+ },
+ "sombra": {
+  "blur": 16,
+  "dy": 5,
+  "alpha": 0.9,
+  "color": "#000000"
+ },
+ "max_ancho_pct": 78,
+ "interlinea": 1.0,
+ "posicion_y_pct": 70,
+ "entrada": {
+  "tipo": "fundido",
+  "ms": 100
+ },
+ "anticipo_ms": 50,
+ "agrupar": {
+  "max_palabras": 4,
+  "max_car": 14,
+  "pausa_corte_ms": 180,
+  "min_ms": 500
+ },
+ "id": "mayusculas",
+ "mayusculas": true,
+ "descripcion": "Mayúsculas en blanco, en bloques de dos a cuatro palabras. La que se dice se engrosa."
+}

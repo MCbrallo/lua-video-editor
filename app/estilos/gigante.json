@@ -1,0 +1,27 @@
+{
+ "id": "gigante",
+ "version": 1,
+ "descripcion": "Una palabra o una cifra que ocupa casi todo el ancho, algo transparente.",
+ "fuente": "fonts/estudio/Anton-Regular.ttf",
+ "alto_pct": 20,
+ "mayusculas": true,
+ "color": "#FFFFFF",
+ "opacidad": 0.9,
+ "ajustar_ancho": true,
+ "ancho_pct": 88,
+ "alto_max_pct": 26,
+ "sombra": {
+  "blur": 30,
+  "dy": 10,
+  "alpha": 0.55
+ },
+ "posicion_y_pct": 42,
+ "entrada": {
+  "tipo": "escala",
+  "de": 1.25,
+  "ms": 180
+ },
+ "salida": {
+  "ms": 120
+ }
+}

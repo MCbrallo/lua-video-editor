@@ -1,0 +1,47 @@
+/* Lua · conectar una IA de fuera y ver lo que hace */
+.panel-ia { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: var(--e3); }
+.entrada.conia.activa { cursor: pointer; transition: background-color var(--t-rapida), box-shadow var(--t-rapida); }
+.entrada.conia.activa:hover { background: var(--verde-p2); }
+.entrada.conia.activa:focus-visible { outline-color: var(--verde); outline-offset: 3px; }
+
+.conecta { display: flex; flex-direction: column; gap: 14px; line-height: 1.5; color: var(--tinta); }
+.conecta p { margin: 0; }
+.conecta-permiso { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.conecta-permiso > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.conecta-permiso .interruptor { flex: none; margin-top: 2px; }
+.conecta-estado { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.conecta-estado i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--apagado); }
+.conecta-estado.si { color: var(--verde-t); }
+.conecta-estado.si i { background: var(--verde); }
+.conecta-fila { display: flex; align-items: center; gap: 10px; }
+.conecta-fila > .etq { flex: none; }
+.conecta-fila > :last-child { flex: 1; min-width: 0; }
+.conecta ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.conecta-codigo { margin: 0; padding: 10px 12px; border-radius: var(--r-s); background: var(--lua-campo, var(--fondo)); font-family: Consolas, monospace; font-size: var(--f-xs);
+  line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.conecta-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.conecta-botones .btn { width: auto; padding: 0 12px; }
+.conecta-ejemplo { color: var(--apagado); }
+.conecta.estrecho { gap: 12px; font-size: var(--f-s); }
+.conecta.estrecho .conecta-fila { flex-direction: column; align-items: stretch; gap: 4px; }
+
+/* presencia de la IA: cabecera, regla y clips */
+.marca-ia { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: var(--r-s); background: var(--verde-p2, var(--verde-p3));
+  color: var(--verde-t, var(--verde-o)); font-size: var(--f-xs); font-weight: 600; white-space: nowrap; cursor: default; }
+.marca-ia button { border: 0; background: none; padding: 0 0 0 8px; margin-left: 2px; height: 14px; line-height: 14px; border-left: 1px solid currentColor; color: inherit; font: inherit; cursor: pointer; }
+.marca-ia button:hover { text-decoration: underline; }
+.marca-ia i { width: 6px; height: 6px; border-radius: 50%; background: var(--verde); }
+.marca-ia.trabajando i { animation: latir 1s ease-in-out infinite; }
+.lt .ia-tramo-agente { position: absolute; top: 0; height: 3px; z-index: 2; background: var(--verde); border-radius: 0 0 calc(2px * var(--radio)) calc(2px * var(--radio)); opacity: .55; pointer-events: auto; }
+.lt .ia-tramo-agente.vivo { opacity: 1; }
+.clip.de-ia { outline: 1.5px dashed var(--verde); outline-offset: -1.5px; }
+
+/* componentes que se bajan */
+.comp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e3); align-items: start; padding: var(--e3) 0; border-bottom: 1px solid var(--linea2); color: var(--tinta); }
+.comp-que { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.comp-que b { font-weight: 600; }
+.comp-mandos { display: flex; flex-wrap: wrap; gap: var(--e2); justify-content: flex-end; }
+.comp-barra { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
+.comp-falta { display: flex; flex-direction: column; gap: var(--e2); padding-bottom: var(--e2); }
+.comp-falta .comp-mandos { justify-content: stretch; }
+.comp-falta .comp-mandos .btn { flex: 1; }

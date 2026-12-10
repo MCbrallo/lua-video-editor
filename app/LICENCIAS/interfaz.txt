@@ -1,0 +1,13 @@
+La interfaz de Lua (4/12). Lo que lleva el paquete de app\ui\dist, leído de app\ui\package.json y de la licencia de cada paquete en node_modules.
+
+mediabunny (lectura y escritura de MP4, WebM y audio con WebCodecs), MPL 2.0. Vanilagy. https://github.com/Vanilagy/mediabunny
+  La MPL 2.0 permite usarlo y repartirlo con un programa de pago. Se debe conservar su aviso y, si algún día se modifica un archivo
+  suyo, publicar esa modificación. Lua lo usa sin modificarlo.
+react y react-dom, MIT. Meta. https://react.dev
+@fontsource-variable/archivo y @fontsource-variable/onest, SIL Open Font License 1.1. Permite repartirlas con un programa de pago.
+  Las fuentes de los rótulos están en app\fuentes, cada una con su OFL en app\fuentes\licencias.
+
+Solo para compilar, no van en el paquete: vite (MIT), @vitejs/plugin-react (MIT), typescript (Apache 2.0), @types/react y @types/react-dom (MIT).
+
+Pendiente antes de repartir: generar esta lista con una herramienta (por ejemplo license-checker) para que incluya también las
+dependencias de las dependencias que Vite haya metido en el paquete. Esta es la de las dependencias directas.

@@ -1,0 +1,29 @@
+{
+ "id": "gigante_serif",
+ "version": 1,
+ "descripcion": "Serifa fina muy grande con un halo oscuro suave, en una o dos líneas. Para uno o dos momentos del vídeo.",
+ "fuente": "fonts/estudio/InstrumentSerif-Regular.ttf",
+ "alto_pct": 18,
+ "color": "#FFFFFF",
+ "opacidad": 0.96,
+ "ajustar_ancho": true,
+ "ancho_pct": 80,
+ "alto_max_pct": 17,
+ "escala_segunda": 0.72,
+ "solape_lineas": 0.0,
+ "sombra": {
+  "blur": 34,
+  "dy": 0,
+  "alpha": 0.78,
+  "color": "#000000"
+ },
+ "posicion_y_pct": 72,
+ "entrada": {
+  "tipo": "escala",
+  "de": 1.08,
+  "ms": 220
+ },
+ "salida": {
+  "ms": 160
+ }
+}

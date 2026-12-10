@@ -1,0 +1,65 @@
+/* Lua · barrera de errores, medios perdidos, cerrojo, versiones y copias, plantillas,
+   recoger archivos y caché. Solo fichas de base.css */
+
+/* barrera de errores: ocupa el sitio del panel que falló */
+.barrera { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e2); padding: var(--e5);
+  text-align: center; color: var(--tinta2); font-size: var(--f-s); min-width: 0; min-height: 0; background: var(--fondo); }
+.barrera b { color: var(--tinta); font-size: var(--f-m); font-weight: 600; }
+.barrera-ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--coral); color: var(--coral-t); }
+.barrera .btn { margin-top: var(--e1); }
+.barrera-nota { color: var(--suave); }
+.barrera.biblio, .barrera.inspector, .barrera.lt { display: flex; }
+.barrera.barrera-pantalla { height: 100%; }
+
+/* avisos fijos del editor: medios que faltan y proyecto abierto en otra ventana. Bajo la cabecera, sin tapar el visor */
+.srv-aviso { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: var(--e2);
+  height: 32px; padding: 0 var(--e1) 0 var(--e3); border-radius: var(--r-l); background: var(--papel); color: var(--tinta); font-size: var(--f-s);
+  box-shadow: var(--sombra2); border: 1px solid var(--linea); max-width: 620px; white-space: nowrap; }
+.srv-aviso > svg { color: var(--coral-t); flex: none; }
+.srv-aviso > span { overflow: hidden; text-overflow: ellipsis; }
+.srv-aviso .btn { height: 24px; color: var(--azul); font-weight: 500; }
+.srv-aviso.mal { background: var(--coral); border-color: transparent; padding-right: var(--e3); }
+
+/* el medio que falta, en una franja entre la barra del visor y la imagen. Antes flotaba sobre la imagen y la tapaba */
+.srv-falta-capa { flex: none; display: flex; align-items: center; gap: var(--e3); min-height: 40px; margin: 0 0 6px; padding: 6px var(--e2) 6px var(--e3);
+  border-radius: var(--r-m); background: var(--coral); font-size: var(--f-s); color: var(--tinta); }
+.srv-falta-capa .srv-txt { flex: 1; min-width: 0; }
+.srv-falta-capa .btn { flex: none; }
+/* el aviso era de la imagen; ahora es de la franja, así que ni tapa la barra ni pisa los medidores */
+.srv-falta-capa .srv-ic { color: var(--coral-t); }
+
+/* listas de los diálogos (medios que faltan, versiones y copias) */
+.srv-nota { margin: 0 0 var(--e3); color: var(--tinta2); font-size: var(--f-s); line-height: 1.45; }
+.srv-lista { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--e3); }
+.srv-fila { display: flex; align-items: center; gap: var(--e3); min-height: 44px; padding: 0 var(--e1) 0 var(--e2); border-radius: var(--r-m); }
+.srv-fila:hover { background: var(--sup); }
+.srv-ic { display: flex; flex: none; color: var(--apagado); }
+.srv-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.srv-txt b { font-weight: 500; color: var(--tinta); }
+.srv-ruta { display: flex; align-items: center; gap: var(--e2); min-width: 0; }
+.srv-ruta .campo { flex: 1; min-width: 0; }
+.srv-ruta .campo input { width: 100%; }
+.ver-lista { max-height: 240px; overflow-y: auto; scrollbar-width: thin; }
+.srv-cab { display: flex; margin-bottom: var(--e3); }
+.ver-nombre { display: flex; gap: var(--e2); margin-bottom: var(--e3); }
+.ver-nombre .campo { flex: 1; min-width: 0; display: flex; align-items: center; }
+.ver-nombre .campo input { width: 100%; border: 0; background: transparent; outline: none; font: inherit; color: inherit; }
+
+/* formularios cortos: guardar plantilla, recoger */
+.srv-form { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: var(--e2) var(--e3); margin-bottom: var(--e3); }
+.srv-form .campo { display: flex; align-items: center; }
+.srv-form .campo input { width: 100%; border: 0; background: transparent; outline: none; font: inherit; color: inherit; }
+.srv-progreso { display: flex; flex-direction: column; gap: var(--e1); margin-bottom: var(--e2); }
+
+/* menú de plantillas: cada fila con su botón de borrar */
+.srv-menu-fila { display: flex; align-items: center; gap: 2px; }
+.srv-menu-fila .srv-menu-elegir { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e2); }
+.srv-menu-fila .srv-menu-elegir .cortar { flex: 1; min-width: 0; }
+.srv-menu-fila .btn.mini { opacity: 0; }
+.srv-menu-fila:hover .btn.mini, .srv-menu-fila .btn.mini:focus-visible { opacity: 1; }
+
+/* preferencias, caché y copias */
+.pref-botones { display: flex; gap: var(--e2); margin-top: 2px; }
+
+/* El nombre del medio que falta, entero (en vertical el aviso es estrecho y se cortaba) */
+.srv-falta-capa .srv-nombre { display: block; overflow-wrap: anywhere; }

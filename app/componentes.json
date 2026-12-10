@@ -1,0 +1,46 @@
+{
+ "que_es": "Lo que Lua baja cuando hace falta. Cada archivo con su huella, que se comprueba al bajarlo. Los modelos están en un repositorio nuestro, con sus licencias.",
+ "sitio": "https://github.com/MCbrallo/lua-componentes/releases/download/v1/",
+ "componentes": [
+  {
+   "id": "fondo_rapido", "nombre": "Quitar el fondo, rápido", "para": "Para una persona hablando. Va bien en cualquier equipo.", "funcion": "quitar_fondo",
+   "licencia": "MODNet, Apache 2.0",
+   "archivos": [{ "archivo": "modnet.onnx", "bytes": 25888640, "sha256": "07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9" }]
+  },
+  {
+   "id": "fondo_fino", "nombre": "Quitar el fondo, fino", "para": "Cuida el pelo y los bordes. Pide una tarjeta gráfica para ir ligero.", "funcion": "quitar_fondo",
+   "licencia": "BiRefNet lite, MIT",
+   "archivos": [{ "archivo": "fondo_fino.onnx", "bytes": 103023931, "sha256": "9df02ade798c90c698cb39f28f7758d0f45107e5c1e7d064eea57c6eeec622f1" }]
+  },
+  {
+   "id": "voz_mejor", "nombre": "Transcribir, la mejor", "para": "Español e inglés. Se equivoca muy poco. Va bien con una tarjeta gráfica.", "funcion": "transcribir",
+   "licencia": "Whisper large v3 turbo, MIT",
+   "archivos": [{ "archivo": "voz_mejor.bin", "bytes": 574041195, "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2" }]
+  },
+  {
+   "id": "voz_ligera", "nombre": "Transcribir, ligera", "para": "Español e inglés. Para equipos sin tarjeta gráfica. Se equivoca el doble que la mejor.", "funcion": "transcribir",
+   "licencia": "Whisper small, Apache 2.0",
+   "archivos": [{ "archivo": "voz_ligera.bin", "bytes": 264464607, "sha256": "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f" }]
+  },
+  {
+   "id": "voz_gallego", "nombre": "Transcribir en gallego", "para": "El modelo del Proxecto Nós. Escribe el gallego mucho mejor que el general.", "funcion": "transcribir",
+   "licencia": "Whisper large v3 turbo afinado por el Proxecto Nós, Apache 2.0",
+   "archivos": [{ "archivo": "voz_gallego.bin", "bytes": 574041195, "sha256": "6b180ed8fdae26db3fa476797df347374b7959c799440af9341ece0bb5e8e8af" }]
+  },
+  {
+   "id": "tiempos_es", "nombre": "El tiempo de cada palabra en español", "para": "Para cortar por el texto y que los subtítulos vayan con la voz.", "funcion": "transcribir",
+   "licencia": "wav2vec2 XLSR de Jonatas Grosman, Apache 2.0",
+   "archivos": [{ "archivo": "tiempos_es.onnx", "bytes": 356007511, "sha256": "808d18ec64464a71f82bf318653b4d0ba6c5444bf8080ad1472ee2e635419f2b" }]
+  },
+  {
+   "id": "tiempos_en", "nombre": "El tiempo de cada palabra en inglés", "para": "Para cortar por el texto y que los subtítulos vayan con la voz.", "funcion": "transcribir",
+   "licencia": "wav2vec2 XLSR de Jonatas Grosman, Apache 2.0",
+   "archivos": [{ "archivo": "tiempos_en.onnx", "bytes": 355999247, "sha256": "c13fbb32afc939c1bcb220faf2bd0aefe6e49b45478a03e45a739db8708fb4dc" }]
+  },
+  {
+   "id": "tiempos_gl", "nombre": "El tiempo de cada palabra en gallego", "para": "Para cortar por el texto y que los subtítulos vayan con la voz.", "funcion": "transcribir",
+   "licencia": "wav2vec2 XLSR del Proxecto Nós, Apache 2.0",
+   "archivos": [{ "archivo": "tiempos_gl.onnx", "bytes": 356001313, "sha256": "c7c350dd96416a344fd8998053ebebbf50bb3dad3a48dc920cb3a556ecfa8afc" }]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "etiqueta",
+ "version": 1,
+ "descripcion": "Letra pequeña y sobria, para nombres, fechas y datos.",
+ "fuente": "fonts/estudio/Montserrat-Bold.ttf",
+ "alto_pct": 2.0,
+ "color": "#FFFFFF",
+ "caja_activa": null,
+ "sombra": {
+  "blur": 6,
+  "dy": 2,
+  "alpha": 0.9
+ },
+ "posicion_y_pct": 7,
+ "entrada": {
+  "tipo": "corte"
+ }
+}

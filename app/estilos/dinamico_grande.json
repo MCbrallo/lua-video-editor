@@ -1,0 +1,37 @@
+{
+ "id": "dinamico_grande",
+ "version": 1,
+ "descripcion": "Letra gruesa y grande, de una a tres palabras, con la que se dice en color y una entrada corta.",
+ "fuente": "fonts/estudio/Montserrat-Black.ttf",
+ "alto_pct": 5.0,
+ "mayusculas": true,
+ "sin_puntuacion": true,
+ "color": "#FFFFFF",
+ "color_activo": "#FFD23F",
+ "escala_activa": 1.12,
+ "contorno": {
+  "px": 5,
+  "color": "#000000"
+ },
+ "sombra": {
+  "blur": 10,
+  "dy": 6,
+  "alpha": 0.75,
+  "color": "#000000"
+ },
+ "max_ancho_pct": 78,
+ "interlinea": 1.0,
+ "posicion_y_pct": 62,
+ "entrada": {
+  "tipo": "pop",
+  "de": 0.85,
+  "pico": 1.04,
+  "ms": 200
+ },
+ "anticipo_ms": 50,
+ "agrupar": {
+  "max_palabras": 3,
+  "max_car": 16,
+  "pausa_corte_ms": 250
+ }
+}

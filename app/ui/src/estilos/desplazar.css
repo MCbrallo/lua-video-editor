@@ -1,0 +1,57 @@
+/* Lua · lo que se desplaza. Sin barras de desplazamiento en ninguna parte. Que hay más se ve porque
+   el borde por el que sigue se sombrea y se emborrona: arriba cuando hay algo por encima, abajo cuando hay algo por
+   debajo. Va con animaciones ligadas al desplazamiento (scroll-timeline), sin JavaScript. Si algo no se desplaza, su
+   línea de tiempo está inactiva, la animación no se aplica y no se ve nada */
+
+/* fuera todas las barras, también las finas que se veían siempre (navegación, listas de los desplegables) */
+* { scrollbar-width: none !important; }
+::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+
+:root { --des-alto: 16px; }   /* Era 34 px y emborronaba una fila entera de controles (el usuario lo vio como un fallo) */
+@property --des-a { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --des-b { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+/* 1. Las cajas que se desplazan y tienen fondo, borde o sombra propios (el inspector, los menús y las listas de los
+   desplegables). Una máscara se comería su fondo y su sombra, así que llevan arriba y abajo una franja pegada al borde
+   que desenfoca lo que pasa por debajo y lo tiñe del color de la caja. Sus márgenes negativos suman cero: no ocupan
+   sitio y el inspector sigue midiendo bien si cabe */
+:is(.inspector, .menu.fijo, .desp-lista) { --des-pad: 0px; --des-fondo: var(--fondo); }
+.menu.fijo { --des-pad: var(--e1); --des-fondo: var(--papel); }
+.desp-lista { --des-pad: 5px; --des-fondo: var(--papel); }
+:is(.inspector, .menu.fijo, .desp-lista)::before, :is(.inspector, .menu.fijo, .desp-lista)::after {
+  content: ''; display: block; flex: none; position: sticky; z-index: 3; height: var(--des-alto); pointer-events: none;
+  margin-left: calc(-1 * var(--des-pad)); margin-right: calc(-1 * var(--des-pad));
+  opacity: 0; transition: none; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both;
+}
+:is(.inspector, .menu.fijo, .desp-lista)::before {
+  top: calc(-1 * var(--des-pad)); margin-top: calc(-1 * var(--des-pad)); margin-bottom: calc(var(--des-pad) - var(--des-alto));
+  background: linear-gradient(var(--des-fondo), transparent);
+  -webkit-mask-image: linear-gradient(var(--negro) 35%, transparent); mask-image: linear-gradient(var(--negro) 35%, transparent);
+  animation-name: des-ver-arriba; animation-timeline: scroll(nearest block);
+}
+:is(.inspector, .menu.fijo, .desp-lista)::after {
+  bottom: calc(-1 * var(--des-pad)); margin-top: calc(var(--des-pad) - var(--des-alto)); margin-bottom: calc(-1 * var(--des-pad));
+  background: linear-gradient(transparent, var(--des-fondo));
+  -webkit-mask-image: linear-gradient(transparent, var(--negro) 65%); mask-image: linear-gradient(transparent, var(--negro) 65%);
+  animation-name: des-ver-abajo; animation-timeline: scroll(nearest block);
+}
+@keyframes des-ver-arriba { 0% { opacity: 0; } 4%, 100% { opacity: 1; } }
+@keyframes des-ver-abajo { 0%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 2. Las listas sin caja propia: lo que se va por el borde se desvanece (una máscara). La máscara va dentro de la
+   animación, así lo que no se desplaza no lleva ninguna */
+@keyframes des-desvanecer {
+  0% { --des-a: 0px; --des-b: var(--des-alto); -webkit-mask-image: var(--des-mascara); mask-image: var(--des-mascara); }
+  4% { --des-a: var(--des-alto); -webkit-mask-image: var(--des-mascara); mask-image: var(--des-mascara); }
+  96% { --des-b: var(--des-alto); -webkit-mask-image: var(--des-mascara); mask-image: var(--des-mascara); }
+  100% { --des-a: var(--des-alto); --des-b: 0px; -webkit-mask-image: var(--des-mascara); mask-image: var(--des-mascara); }
+}
+/* todo lo que se desplaza en vertical en la interfaz (en las hojas, overflow auto). Lo que se añada, aquí o arriba */
+:is(.dialogo-cuerpo, .registro, .error-exp-det, .panel-cuerpo, .tr-texto, .mz-lista, .rec-lista, .rec-entradas, .rec-mandos,
+    .tz-cuerpo, .biblio nav, .ia-lista, .ia-t-detalle, .rev-cuerpo, .rejilla, .papelera-lista, .pref-glosa-lista, .exp-errores,
+    .dichos-lista, .pref-galeria-lista, .carriles, .menu-marcas, .ver-lista, .lua-son-pistas .mz-lista) {
+  --des-mascara: linear-gradient(to bottom, transparent 0, var(--negro) var(--des-a), var(--negro) calc(100% - var(--des-b)), transparent 100%);
+  animation: des-desvanecer linear both;
+  animation-timeline: scroll(self block);
+}
+.biblio nav::after { display: none !important; }

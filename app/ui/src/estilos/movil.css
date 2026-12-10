@@ -1,0 +1,14 @@
+/* Lua · notas desde el móvil. El diálogo de la cabecera: dónde están las revisiones en
+   Drive y el texto pegado. Filas de 30, nada apretado, sin desplazamiento con tres revisiones a la vista */
+.movil-intro { font-size: var(--f-s); color: var(--tinta2); line-height: 1.5; }
+.movil-ruta { font-size: var(--f-xs); color: var(--apagado); overflow-wrap: anywhere; }
+.movil-revs { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--linea2); border-bottom: 1px solid var(--linea2); padding: var(--e1) 0; }
+.movil-rev { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; gap: var(--e2); min-height: var(--h-m); }
+.movil-estado { display: inline-flex; color: var(--coral-f); }
+.movil-estado.ok { color: var(--verde); }
+.movil-nombre { font-size: var(--f-s); color: var(--tinta); min-width: 0; }
+.movil-copiar { padding: 0 10px; }
+.movil-pegar { display: flex; flex-direction: column; gap: var(--e2); }
+.movil-fila { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--e3); }
+textarea.campo.movil-texto { resize: none; height: 104px; font-size: var(--f-s); padding: 8px 10px; }
+.movil-cuenta { min-height: 15px; }

@@ -1,0 +1,4 @@
+# Lua · el motor de los modelos (servidor\motor.py). Va dentro de app\python, el Python que lleva Lua, y lo pone app\instalador\preparar_python.ps1
+# con --no-deps, porque lo que piden además (sympy, protobuf, flatbuffers) solo es para convertir modelos, no para usarlos.
+onnxruntime-directml==1.24.4
+opencv-python-headless==5.1.0.95

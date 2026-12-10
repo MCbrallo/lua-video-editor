@@ -1,0 +1,563 @@
+/* Lua · la forma. Va después de todas las hojas porque cambia piezas que ya tienen su estilo.
+   Pantalla de referencia 1280x650. La idea:
+   islas de cristal sobre la luz del propio vídeo, 12 de margen, 10 entre islas y radio 16. Onest para todo; la letra
+   ancha en cursiva (Archivo) solo para la marca, el tiempo y EXPORTAR. Rojo solo para grabar, verde solo para la IA y
+   la zona buena del medidor. Nada por debajo de 11 px. Sin rayitas de acento ni pastillas */
+
+/* con el tema de siempre los grupos de la cabecera no existen y la marca de Lua no se ve */
+.cab-grupo { display: contents; }
+.lua-marca { display: none; }
+
+:root[data-tema^=lua] {
+  --letra-lua: 'Archivo Variable', 'Onest Variable', sans-serif;
+  --lua-r: calc(16px * var(--radio)); --lua-r2: calc(9px * var(--radio));
+}
+
+/* ------------------------------------------------------------ el marco: la luz del vídeo y las islas */
+:root[data-tema^=lua] .editor { position: relative; isolation: isolate; background: var(--lua-base); padding: 12px; gap: 10px;
+  grid-template-rows: 46px minmax(0, 1fr) var(--alto-lt, clamp(220px, 36vh, 340px)); }
+/* 36 % del alto para la línea de tiempo: a 1280x650 deja 326 al visor y al inspector, que con 288 cortaba
+   casi todas sus páginas. El usuario la sube con el asa cuando quiera */
+.lua-luz { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.lua-luz canvas { position: absolute; inset: -120px; width: calc(100% + 240px); height: calc(100% + 240px); filter: var(--lua-ambiente); opacity: var(--lua-ambiente-op); }
+.lua-luz i { position: absolute; inset: 0; background: var(--lua-velo); }
+
+/* una isla: cristal con borde fino, brillo arriba y sombra larga */
+:root[data-tema^=lua] :is(.cab-izq, .cab-centro, .cab-der, .medio > .biblio, .medio > .inspector, .editor > .lt, .visor .transporte) {
+  background: var(--lua-isla); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border: 0; border-radius: var(--lua-r);
+  box-shadow: inset 0 1px 0 var(--lua-isla-brillo), inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+/* la biblioteca recorta a su radio. El inspector sigue desplazándose por dentro (overflow auto también recorta a su
+   radio) y la línea de tiempo no recorta: su asa está por encima de la isla, en el hueco */
+:root[data-tema^=lua] .medio > .biblio { overflow: hidden; }
+:root[data-tema^=lua] .medio { gap: 10px; border: 0; }
+:root[data-tema^=lua] .editor > .lt { border: 0; }
+
+/* ------------------------------------------------------------ la cabecera: tres islas */
+:root[data-tema^=lua] .cabecera { padding: 0; border: 0; gap: 10px; background: none; }
+:root[data-tema^=lua] .cab-grupo { display: flex; align-items: center; height: 46px; min-width: 0; }
+:root[data-tema^=lua] .cab-izq { gap: 10px; padding: 0 8px 0 10px; flex: 0 1 auto; }
+:root[data-tema^=lua] .cab-centro { gap: 2px; padding: 0 6px; margin: 0 auto; flex: none; }
+:root[data-tema^=lua] .cab-der { height: 46px; padding: 0 7px 0 10px; gap: 8px; margin-left: 0; flex: none; }
+:root[data-tema^=lua] .cab-sep-clasico { display: none; }
+:root[data-tema^=lua] .cabecera .cab-sep { height: 20px; background: var(--lua-filo); margin: 0 2px; }
+/* la marca: la Luna y LUA. Es el botón de volver al inicio */
+:root[data-tema^=lua] .cab-casa { display: none; }
+:root[data-tema^=lua] .cab-volver { width: auto; height: 38px; padding: 0 8px 0 0; margin-left: -6px; gap: 0; }
+:root[data-tema^=lua] .lua-marca { display: flex; align-items: center; gap: 4px; }
+:root[data-tema^=lua] .lua-marca img { width: 36px; height: 36px; display: block; }
+:root[data-tema=lua-claro] .lua-marca img { width: 30px; height: 30px; padding: 0; border-radius: calc(8px * var(--radio)); background: var(--lua-tesela); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blanco) 8%, transparent); margin-right: 6px; }
+.lua-marca b { font-family: var(--letra-lua); font-style: italic; font-stretch: 125%; font-weight: 800; font-size: 15px; letter-spacing: .02em; line-height: 1; color: var(--tinta); }
+/* el proyecto, con su guardado debajo */
+:root[data-tema^=lua] .cab-izq { display: grid; grid-auto-flow: column; grid-template-rows: 22px 16px; align-content: center; column-gap: 10px; row-gap: 0; }
+:root[data-tema^=lua] .cab-izq > * { grid-row: 1 / span 2; align-self: center; }
+:root[data-tema^=lua] .cab-izq > .nombre { grid-row: 1; align-self: end; height: 22px; font-size: 13.5px; font-weight: 620; padding: 0 4px; margin-left: -4px; }
+:root[data-tema^=lua] .cab-izq > .cab-estado { grid-row: 2; grid-column: 3; align-self: start; display: flex; align-items: center; gap: 10px; height: 16px; min-width: 0; }
+:root[data-tema^=lua] .cab-estado > .guardado { height: 16px; padding: 0; margin: 0; font-size: var(--f-xs3); color: var(--apagado); }
+:root[data-tema^=lua] .cab-estado > .guardado i { display: none; }
+:root[data-tema^=lua] .cab-estado > .guardado.guardando i, :root[data-tema^=lua] .cab-estado > .guardado.error i { display: block; }
+/* la marca de la IA, bajo el nombre y sin fondo de pastilla: en la cabecera quitaba el sitio al nombre del proyecto */
+:root[data-tema^=lua] .cab-estado > .marca-ia { height: 16px; padding: 0; background: none; font-size: var(--f-xs3); }
+:root[data-tema^=lua] .chip-formato { height: 32px; padding: 0 10px 0 12px; border-radius: var(--lua-r2); background: var(--lua-campo); box-shadow: inset 0 0 0 1px var(--lua-filo);
+  font-size: 12.5px; font-weight: 500; color: var(--tinta); gap: 8px; }
+:root[data-tema^=lua] .chip-formato:hover, :root[data-tema^=lua] .chip-formato.abierto { background: var(--lua-campo2); }
+/* las vistas: un carril con la elegida sólida */
+:root[data-tema^=lua] .cab-centro .vb-modo { display: flex; gap: 2px; padding: 2px; margin: 0; border: 0; border-radius: calc(11px * var(--radio)); background: var(--lua-campo); align-self: center; }
+:root[data-tema^=lua] .cab-centro .vb-modo button { height: 30px; padding: 0 9px; border-radius: calc(8px * var(--radio)); font-size: 13px; color: var(--tinta2); box-shadow: none; }
+:root[data-tema^=lua] .cab-centro .vb-modo button.sel { background: var(--lua-solida); color: var(--tinta); font-weight: 620; box-shadow: 0 1px 3px color-mix(in srgb, var(--sombra-c) 18%, transparent); }
+:root[data-tema^=lua] .cabecera .btn.peq:not(.cab-volver) { width: 28px; height: 32px; border-radius: var(--lua-r2); }
+/* EXPORTAR: la placa con el canto izquierdo cortado y la letra ancha. El brillo va por fuera (drop-shadow), porque
+   clip-path recorta su propia sombra */
+:root[data-tema^=lua] .cab-der .btn.principal { height: 32px; padding: 0 20px 0 26px; gap: 9px; border-radius: 0 calc(10px * var(--radio)) calc(10px * var(--radio)) 0;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%); background: var(--azul); color: var(--lua-sobre-acento);
+  font-family: var(--letra-lua); font-style: italic; font-stretch: 125%; font-weight: 800; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+:root[data-tema^=lua] .cab-der .btn.principal:hover:not(:disabled) { background: var(--azul-h); color: var(--lua-sobre-acento); }
+:root[data-tema^=lua] .cab-der .btn.principal svg { stroke-width: 2.2; }
+:root[data-tema^=lua] .cab-der:has(.btn.principal:not(:disabled)) .btn.principal { filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--sombra-c) 18%, transparent)); }
+:root[data-tema^=lua] .cab-der .btn.principal:not(:disabled):hover { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--lua-halo) 55%, transparent)); }
+
+/* ------------------------------------------------------------ el visor: la imagen flota, el transporte es una isla */
+:root[data-tema^=lua] .visor-pila { border: 0 !important; }
+:root[data-tema^=lua] .visor:not(.completa) { background: transparent; gap: 8px; }
+:root[data-tema^=lua] .visor:not(.completa) .lienzo { background: transparent; overflow: visible; }
+:root[data-tema^=lua] .visor:not(.completa) .marco { border-radius: calc(10px * var(--radio)); box-shadow: var(--lua-visor-sombra); }
+/* lo que va junto a la imagen (la barra del visor y los medidores) también va en isla: sobre la luz del vídeo, sin
+   isla, el texto no llegaba a 4,5 con un vídeo claro */
+:root[data-tema^=lua] .visor:not(.completa) :is(.visor-barra, .medidores) { background: var(--lua-isla); border: 0; border-radius: calc(12px * var(--radio));
+  backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6); box-shadow: inset 0 0 0 1px var(--lua-isla-borde); }
+:root[data-tema^=lua] .visor:not(.completa) .visor-barra { height: auto; min-height: 34px; padding: 5px 6px; row-gap: 5px; }
+:root[data-tema^=lua] .visor:not(.completa) .visor-cuerpo { gap: 8px; }
+:root[data-tema^=lua] .visor .transporte { height: auto; min-height: 42px; padding: 0 10px 0 16px; border: 0; }
+/* En dos filas (visor estrecho) el tiempo y el play tocaban el borde de la isla. Aire arriba y abajo */
+@container visor (max-width: 540px) { :root[data-tema^=lua] .visor .transporte { padding-top: 6px; padding-bottom: 6px; row-gap: 4px; } }
+/* el tiempo, en la letra de Lua */
+:root[data-tema^=lua] .transporte .tc, :root[data-tema^=lua] .transporte .tc-campo { font-family: var(--letra-lua); font-style: italic; font-stretch: 125%; font-weight: 800;
+  font-size: 17px; letter-spacing: .02em; color: var(--azul); }
+/* Al escribir un tiempo, la letra ancha e inclinada no cabía en los 118 px del campo y se cortaba el primer número.
+   El campo mide lo que su texto, con aire a la derecha para la inclinación */
+:root[data-tema^=lua] .transporte .tc-campo { field-sizing: content; width: auto; min-width: 118px; padding: 0 12px 0 8px; }
+:root[data-tema^=lua] .tr-centro .play { width: 38px; height: 30px; border-radius: var(--lua-r2); color: var(--lua-sobre-acento); }
+
+/* ------------------------------------------------------------ la línea de tiempo */
+:root[data-tema^=lua] .editor > .lt { background: var(--lua-isla); }
+:root[data-tema^=lua] .lt .regla, :root[data-tema^=lua] .lt .esquina { background: transparent; }
+:root[data-tema^=lua] .asa-lt { top: -9px; height: 8px; }
+:root[data-tema^=lua] .asa-lt::after { content: ''; position: absolute; left: 50%; top: 2px; width: 34px; height: 4px; margin-left: -17px;
+  background: radial-gradient(circle 2px, var(--tinta2) 1.5px, transparent 2px) 0 0 / 7px 4px repeat-x; opacity: .7; }
+:root[data-tema^=lua] .asa-lt:hover { background: none; }
+:root[data-tema^=lua] .asa-lt:hover::after { opacity: 1; }
+/* el cabezal láser: núcleo, color y halo */
+:root[data-tema^=lua] .lt .cabezal { width: 2px; margin-left: -.5px; background: var(--azul);
+  box-shadow: 0 0 3px var(--azul), 0 0 10px color-mix(in srgb, var(--azul) 60%, transparent), 0 0 22px color-mix(in srgb, var(--azul) 27%, transparent); }
+:root[data-tema^=lua] .lt .cabezal-asa::after { width: 2px; box-shadow: 0 0 3px var(--azul), 0 0 10px color-mix(in srgb, var(--azul) 60%, transparent); }
+
+/* las cabeceras de las pistas: sin raya de color. Cada pista lleva su icono en su color (vídeo, una tira; sonido, cuatro
+   barras de medidor) y la principal se tiñe de su color */
+:root[data-tema^=lua] .cab-p { border-bottom-color: transparent; gap: 8px; }
+:root[data-tema^=lua] .cab-p .color { width: 14px; height: 14px; align-self: center; margin: 0 0 0 10px; border-radius: 0; background: var(--c) !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 6.5h17v11h-17zM7 6.5v11M17 6.5v11' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 6.5h17v11h-17zM7 6.5v11M17 6.5v11' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+:root[data-tema^=lua] .cab-p[data-tipo=texto] .color, :root[data-tema^=lua] .cab-p[data-tipo=subtitulos] .color {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5.5h16v13H4zM8.5 9.5h7M12 9.5v6' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5.5h16v13H4zM8.5 9.5h7M12 9.5v6' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E"); }
+:root[data-tema^=lua] .cab-p[data-tipo=audio] .color { width: 18px; height: 10px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px); mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px); }
+:root[data-tema^=lua] .cab-p .nom { color: var(--tinta); font-size: 12.5px; }
+:root[data-tema^=lua] .cab-p.principal { background: color-mix(in srgb, var(--c) 22%, transparent); }
+:root[data-tema^=lua] .cab-p.principal .nom { font-weight: 650; }
+:root[data-tema^=lua] .lt .cabeceras, :root[data-tema^=lua] .lt .esquina { border-right-color: transparent; background: transparent; }
+
+/* el inspector: sin raya de color junto al nombre */
+:root[data-tema^=lua] .insp-cab .color { display: none; }
+:root[data-tema^=lua] .insp-cab { border-bottom-color: transparent; }
+
+/* la biblioteca: la navegación sin fondo propio, en dos grupos (material y montaje). La sección elegida es la misma
+   superficie que su panel */
+:root[data-tema^=lua] .biblio { grid-template-columns: 76px minmax(0, 1fr); }
+:root[data-tema^=lua] .biblio nav { background: transparent; border: 0; padding: 8px 0 8px 8px; gap: 2px; }
+:root[data-tema^=lua] .biblio nav::after { background: linear-gradient(transparent, var(--fondo)); opacity: 0; }
+:root[data-tema^=lua] .biblio nav button { color: var(--tinta2); border-radius: calc(10px * var(--radio)); min-height: 44px; max-height: 48px; }
+:root[data-tema^=lua] .biblio nav button.sel { background: var(--lua-campo); color: var(--tinta); box-shadow: none; font-weight: 620; }
+:root[data-tema^=lua] .biblio nav button:nth-of-type(5) { position: relative; margin-top: 13px; overflow: visible; }
+:root[data-tema^=lua] .biblio nav button:nth-of-type(5)::before { content: ''; position: absolute; left: 14px; right: 14px; top: -7px; height: 1px; background: var(--lua-filo); }
+/* las cabeceras de pista, algo más anchas que las de siempre: el icono ocupa sitio y los nombres no se cortan */
+:root[data-tema^=lua] .lt :is(.regla-fila, .cuerpo), :root[data-tema^=lua] .minimapa-fila { grid-template-columns: 184px minmax(0, 1fr); }
+
+/* los clips: esquinas de 8, la placa del nombre opaca sobre la imagen o la onda. El elegido lleva el marco azul de 2
+   y su placa en blanco con la tinta oscura */
+:root[data-tema^=lua] .clip { border-radius: calc(8px * var(--radio)); }
+:root[data-tema^=lua] .clip:not(.texto) .placa { top: 4px; left: 5px; height: 18px; padding: 0 7px; border-radius: calc(5px * var(--radio)); background: var(--lua-placa);
+  color: var(--tinta); font-weight: 600; box-shadow: 0 1px 3px color-mix(in srgb, var(--sombra-c) 25%, transparent); }
+:root[data-tema^=lua] .clip.sel { border-width: 2px; box-shadow: 0 0 0 1px var(--azul), 0 0 14px color-mix(in srgb, var(--azul) 35%, transparent); }
+:root[data-tema^=lua] .clip.sel:not(.texto) .placa { background: var(--blanco); color: var(--lua-sel-t); }
+:root[data-tema^=lua] .clip.sel:not(.texto) .placa :is(.dur, .enl) { color: var(--lua-sel-t2); }
+:root[data-tema^=lua] .clip.texto { border-radius: calc(6px * var(--radio)); }
+
+/* pestañas sin raya de acento: un carril con la elegida sólida */
+:root[data-tema^=lua] .pestanas-t { height: auto; margin: 8px 8px 0; padding: 0; gap: 2px; border: 0; border-radius: 0; background: none; align-items: flex-end; }
+:root[data-tema^=lua] .pestanas-t button { height: 32px; padding: 0 13px; border-radius: calc(10px * var(--radio)) calc(10px * var(--radio)) 0 0; color: var(--tinta2); background: transparent; }
+/* pestañas de carpeta (base.py pestanas): la elegida es la misma superficie que su contenido y se atraca a él con
+   un filete curvo a cada lado. Sin rayas ni marcos */
+:root[data-tema^=lua] .pestanas-t button.sel { background: var(--lua-campo); color: var(--tinta); font-weight: 620; box-shadow: none; }
+:root[data-tema^=lua] .pestanas-t button.sel::after { display: block; content: ''; position: absolute; left: auto; right: -8px; bottom: 0; top: auto; width: 8px; height: 8px; border-radius: 0;
+  background: radial-gradient(circle 8px at 100% 0, transparent 7.5px, var(--lua-campo) 8px); }
+:root[data-tema^=lua] .pestanas-t button.sel:not(:first-child)::before { content: ''; position: absolute; left: -8px; bottom: 0; width: 8px; height: 8px;
+  background: radial-gradient(circle 8px at 0 0, transparent 7.5px, var(--lua-campo) 8px); }
+:root[data-tema^=lua] .pestanas-t + * { background: var(--lua-campo); border-radius: calc(12px * var(--radio)); margin: 0 8px 8px; min-height: 0; }
+:root[data-tema^=lua] .pestanas-t:has(> button:first-child.sel) + * { border-top-left-radius: 0; }
+:root[data-tema^=lua] .insp-pest:not(.insp-sub) { gap: 2px; padding: 2px; border: 0; border-radius: var(--lua-r2); background: var(--lua-campo); }
+:root[data-tema^=lua] .insp-pest:not(.insp-sub) button { flex: 1 1 auto; height: 26px; padding: 0 8px; border: 0; border-radius: calc(7px * var(--radio)); color: var(--tinta2); font-size: 12px; }
+:root[data-tema^=lua] .insp-pest:not(.insp-sub) button.sel { background: var(--lua-solida); color: var(--tinta); font-weight: 620; box-shadow: 0 1px 2px color-mix(in srgb, var(--sombra-c) 16%, transparent); }
+/* Los grupos siguen en bloque (al usuario le gusta); las partes de debajo van en texto, sin pastilla */
+:root[data-tema^=lua] .insp-sub { border: 0; }
+:root[data-tema^=lua] .insp-sub button.sel { background: none; color: var(--azul-t); }
+
+/* Guion y los botones de plegar: piezas de campo, la elegida hundida */
+:root[data-tema^=lua] .paneles-b { display: flex; align-items: center; gap: 4px; }
+:root[data-tema^=lua] .paneles-b .btn.bajo { height: 32px; padding: 0 11px; border-radius: var(--lua-r2); background: var(--lua-campo2); color: var(--tinta); font-weight: 600; }
+:root[data-tema^=lua] .paneles-b .btn.activo { background: var(--lua-campo2); color: var(--tinta); box-shadow: inset 0 1.5px 2.5px color-mix(in srgb, var(--sombra-c) 30%, transparent); }
+:root[data-tema^=lua] .paneles-b .btn.peq:not(.activo) { box-shadow: inset 0 0 0 1px var(--lua-filo); }
+
+/* ------------------------------------------------------------ inicio: las mismas islas sobre la luz del último proyecto */
+.marca-lua { display: contents; }
+:root[data-tema^=lua] .marca-lua { display: none; }
+:root[data-tema^=lua] .inicio { position: relative; isolation: isolate; background: var(--lua-base); padding: 12px; gap: 10px; grid-template-rows: 46px minmax(0, 1fr); }
+.lua-luz-img b { position: absolute; inset: -120px; background: center / cover no-repeat; filter: var(--lua-ambiente); opacity: var(--lua-ambiente-op); }
+:root[data-tema^=lua] .inicio-barra, :root[data-tema^=lua] .inicio .entrada:not(.editar), :root[data-tema^=lua] .inicio .proyectos {
+  background: var(--lua-isla); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6); border: 0; border-radius: var(--lua-r);
+  box-shadow: inset 0 1px 0 var(--lua-isla-brillo), inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+:root[data-tema^=lua] .inicio-barra { padding: 0 8px 0 10px; }
+:root[data-tema^=lua] .inicio-barra .marca { gap: 0; }
+:root[data-tema^=lua] .inicio-barra .lua-marca { margin-left: -6px; }
+:root[data-tema^=lua] .inicio-barra .buscar { background: var(--lua-campo); box-shadow: inset 0 0 0 1px var(--lua-filo); border-color: transparent; }
+:root[data-tema^=lua] .inicio-cuerpo { padding: 14px 0 0; gap: 14px; }
+:root[data-tema^=lua] .inicio-cuerpo > * { width: 100%; }
+:root[data-tema^=lua] .inicio .saludo { padding: 0 6px; }
+:root[data-tema^=lua] .inicio .entradas { gap: 10px; }
+:root[data-tema^=lua] .inicio .entrada { border-radius: var(--lua-r); }
+:root[data-tema^=lua] .inicio .entrada.editar { color: var(--lua-sobre-acento); box-shadow: var(--lua-isla-sombra); }
+:root[data-tema^=lua] .inicio .entrada.editar .entrada-desc { color: color-mix(in srgb, var(--lua-sobre-acento) 80%, transparent); }
+:root[data-tema^=lua] .inicio .entrada.editar .entrada-ico { background: color-mix(in srgb, var(--lua-sobre-acento) 12%, transparent); }
+:root[data-tema^=lua] .inicio .entrada.editar > kbd { background: color-mix(in srgb, var(--lua-sobre-acento) 12%, transparent); color: var(--lua-sobre-acento); }
+:root[data-tema^=lua] .inicio .entrada.conia { color: var(--verde-t); }
+:root[data-tema^=lua] .inicio .entrada.conia .entrada-ico { background: var(--lua-campo); }
+:root[data-tema^=lua] .inicio .proyectos { padding: 14px 18px 12px; }
+:root[data-tema^=lua] .inicio .tarjeta-mini, :root[data-tema^=lua] .inicio .miniatura { border-radius: calc(10px * var(--radio)); }
+
+/* pantallas bajas (la del usuario, 650 de alto): el marco de Lua se aprieta un poco, 8 de margen y de hueco y la cabecera
+   a 42, y la línea de tiempo vuelve al alto de siempre. Así el visor y el inspector tienen 355 en vez de 326 y solo seis
+   páginas del inspector (de 23) se desplazan. A partir de 760 de alto, el marco entero */
+@media (max-height: 760px) {
+  :root[data-tema^=lua] .editor { padding: 8px; gap: 8px; grid-template-rows: 42px minmax(0, 1fr) var(--alto-lt, clamp(190px, 30vh, 300px)); }
+  /* el inspector, un poco más junto, para que sus páginas quepan sin desplazarse a 650 de alto */
+  :root[data-tema^=lua] .medio > .inspector .fila-prop { min-height: 28px; }
+  :root[data-tema^=lua] .medio > .inspector .seccion-cab { height: 30px; }
+  :root[data-tema^=lua] .medio > .inspector .insp-cab { height: 28px; }
+  :root[data-tema^=lua] .medio > .inspector .pestanas-t { margin: 6px 6px 0; }
+  :root[data-tema^=lua] .medio > .inspector .pestanas-t button { height: 28px; }
+  :root[data-tema^=lua] .medio > .inspector .pestanas-t + * { margin: 0 6px 6px; }
+  :root[data-tema^=lua] .medio > .inspector .seccion-cuerpo { padding-bottom: 4px; }
+  :root[data-tema^=lua] .medio > .inspector .insp-pest { margin-top: 2px; }
+  :root[data-tema^=lua] .medio { gap: 8px; }
+  :root[data-tema^=lua] .cab-grupo, :root[data-tema^=lua] .cab-der { height: 42px; }
+  :root[data-tema^=lua] .cabecera { gap: 8px; }
+  :root[data-tema^=lua] .inicio { padding: 8px; gap: 8px; grid-template-rows: 42px minmax(0, 1fr); }
+  :root[data-tema^=lua] .pestanas-t { margin: 6px 6px 0; }
+  :root[data-tema^=lua] .visor:not(.completa) { gap: 6px; }
+}
+/* lo que se desplaza por dentro (el inspector, la navegación) lleva su barra fina siempre a la vista */
+:root[data-tema^=lua] .medio > .inspector { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--tinta) 26%, transparent) transparent; }
+
+/* ------------------------------------------------------------ el arranque: la Luna grande y LUA encima */
+:root[data-tema^=lua] .carga { position: relative; overflow: hidden; background: var(--lua-base); gap: 10px; }
+.carga-luna { display: none; }
+:root[data-tema=lua-oscuro] .carga-luna.noche, :root[data-tema=lua-claro] .carga-luna.dia {
+  display: block; position: absolute; left: 50%; top: 50%; width: min(640px, 92vh); height: auto; transform: translate(-50%, -50%); pointer-events: none; }
+:root[data-tema^=lua] .carga > :not(.carga-luna) { position: relative; z-index: 1; left: calc(-.07 * min(640px, 92vh)); }   /* el centro del disco oscuro */
+:root[data-tema^=lua] .carga-nombre { font-family: var(--letra-lua); font-style: italic; font-stretch: 125%; font-weight: 800; font-size: 46px; letter-spacing: .02em;
+  line-height: 1; margin: 0 0 4px; }
+:root[data-tema^=lua] .carga > .etq { color: var(--tinta2); }
+:root[data-tema^=lua] .carga-barra { width: 96px; margin: 2px 0 0; background: var(--lua-campo2); }
+
+/* ------------------------------------------------------------ diálogos y menús: cristal como las islas, con el velo
+   oscuro detrás. El título de Exportar va en la letra de Lua, como su placa */
+:root[data-tema^=lua] .velo { background: color-mix(in srgb, var(--lua-base) 55%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+:root[data-tema^=lua] .dialogo { background: var(--lua-isla-fin); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border-radius: calc(20px * var(--radio)); box-shadow: inset 0 1px 0 var(--lua-isla-brillo), inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+:root[data-tema^=lua] :is(.menu, .desp-lista) { background: var(--lua-isla-fin); backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-radius: calc(12px * var(--radio)); box-shadow: inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+:root[data-tema^=lua] :is(.menu.fijo, .desp-lista) { --des-fondo: var(--papel); }
+:root[data-tema^=lua] [data-prueba=dialogo-exportar] .dialogo-cab h2 { font-family: var(--letra-lua); font-style: italic; font-stretch: 125%; font-weight: 800;
+  font-size: 22px; letter-spacing: .03em; text-transform: uppercase; }
+/* la barra de exportar: a rayas diagonales con brillo */
+:root[data-tema^=lua] .exp-progreso { background: var(--lua-campo); box-shadow: inset 0 0 0 1px var(--lua-filo); border-radius: calc(14px * var(--radio)); padding: 14px 16px; }
+:root[data-tema^=lua] .exp-progreso .barra-p { height: 14px; border-radius: calc(3px * var(--radio));
+  background: repeating-linear-gradient(115deg, var(--lua-campo2) 0 4px, transparent 4px 8px); }
+:root[data-tema^=lua] .exp-progreso .barra-p div { border-radius: calc(3px * var(--radio));
+  background: repeating-linear-gradient(115deg, var(--azul) 0 4px, color-mix(in srgb, var(--azul) 45%, transparent) 4px 8px);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--azul) 55%, transparent); }
+
+/* ------------------------------------------------------------ columnas plegadas: un riel con su nombre en vertical
+   y sus secciones. En la disposición vertical no hay riel: el visor ya ocupa ese lado */
+:root[data-tema^=lua] .medio.sin-biblio { grid-template-columns: 44px minmax(0, 1fr) clamp(300px, 20vw, 360px); }
+:root[data-tema^=lua] .medio.sin-insp { grid-template-columns: clamp(304px, 21vw, 380px) minmax(0, 1fr) 44px; }
+:root[data-tema^=lua] .medio.sin-biblio.sin-insp { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+.lua-riel { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; min-height: 0; overflow-x: hidden; overflow-y: auto;
+  background: var(--lua-isla); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6); border-radius: var(--lua-r);
+  box-shadow: inset 0 1px 0 var(--lua-isla-brillo), inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+.editor.vertical .lua-riel { display: none; }
+.lua-riel button { width: 32px; height: 32px; flex: none; border: 0; border-radius: var(--lua-r2); background: transparent; color: var(--tinta2); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; }
+.lua-riel button:hover { background: var(--lua-campo); color: var(--tinta); }
+.lua-riel .riel-abrir { background: var(--lua-campo2); color: var(--tinta); }
+.lua-riel .riel-nombre { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 650; font-size: 12.5px; letter-spacing: .06em; color: var(--tinta); margin: 6px 0 4px; flex: none; }
+.lua-riel .riel-ic { height: 30px; }
+/* a 650 de alto no caben el nombre y las nueve secciones de la biblioteca: el nombre se queda en la ayuda del botón */
+@media (max-height: 760px) { .lua-riel.izq .riel-nombre { display: none; } .lua-riel.izq .riel-abrir { margin-bottom: 6px; } }
+.lua-riel .riel-ic.corte { margin-top: 9px; position: relative; overflow: visible; }
+.lua-riel .riel-ic.corte::before { content: ''; position: absolute; left: 6px; right: 6px; top: -6px; height: 1px; background: var(--lua-filo); }
+
+/* grabar voz (grabar): el panel en cristal y la cuenta atrás grande, en la letra de Lua y en el rojo de grabar */
+:root[data-tema^=lua] .grabador { background: var(--lua-isla-fin); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border-radius: calc(14px * var(--radio)); box-shadow: inset 0 1px 0 var(--lua-isla-brillo), inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+:root[data-tema^=lua] .grab-cuenta { font-family: var(--letra-lua); font-style: italic; font-stretch: 125%; font-weight: 800; font-size: 44px; line-height: 1;
+  color: var(--rojo); text-shadow: 0 0 18px color-mix(in srgb, var(--rojo) 45%, transparent); }
+
+/* lo que iba en tinta sobre blanco (ayuda flotante, avisos, etiquetas de curvas y de la línea de tiempo): en Lua, una
+   placa de cristal con la tinta del modo. Con la tinta de fondo y el blanco encima, en oscuro no se leía nada */
+:root[data-tema^=lua] :is(.tip, .toast, .cv-etq, .lt-etq) { background: var(--lua-isla-fin); color: var(--tinta);
+  backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5); box-shadow: inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+:root[data-tema^=lua] .tip .atajo { color: var(--apagado); }
+:root[data-tema^=lua] .toast .btn { color: var(--azul-t); }
+:root[data-tema^=lua] .toast .btn:hover:not(:disabled) { background: var(--lua-campo); color: var(--tinta); }
+
+/* ------------------------------------------------------------ las vistas Color y Sonido (color y sonido). La
+   línea de tiempo sigue montada pero no se ve; el visor es el mismo */
+.editor:is(.espacio-color, .espacio-sonido) > .lt { display: none !important; }
+.editor:is(.espacio-color, .espacio-sonido) .medio > :is(.biblio, .lua-riel) { display: none !important; }
+.editor.espacio-sonido { grid-template-rows: 46px minmax(0, 1fr) clamp(220px, 40vh, 300px); }
+@media (max-height: 760px) {
+  .editor.espacio-sonido { grid-template-rows: 42px minmax(0, 1fr) 232px; }
+}
+/* Color: monitores, visor y el color del plano */
+/* El inspector de Color ocupa toda la altura, también la de los planos, y las tres zonas se arrastran por sus
+   bordes (monitores, inspector y planos). El .medio se disuelve para que sus hijos vivan en la rejilla del editor */
+:root[data-tema^=lua] .editor.espacio-color {
+  grid-template-columns: var(--c-mon, clamp(210px, 16vw, 300px)) minmax(0, 1fr) var(--c-ins, clamp(340px, 26vw, 480px));
+  grid-template-rows: 46px minmax(0, 1fr) var(--c-planos, clamp(128px, 17vh, 176px));
+  grid-template-areas: "cab cab cab" "mon vis ins" "pla pla ins";
+}
+@media (max-height: 760px) { :root[data-tema^=lua] .editor.espacio-color { grid-template-rows: 42px minmax(0, 1fr) var(--c-planos, 124px); } }
+.editor.espacio-color > .cabecera { grid-area: cab; }
+.editor.espacio-color > .medio { display: contents; }
+.editor.espacio-color .medio > .lua-monitores { grid-area: mon; }
+.editor.espacio-color .medio > .visor-pila { grid-area: vis; }
+.editor.espacio-color .medio > .inspector { grid-area: ins; display: flex !important; min-height: 0; }
+.editor.espacio-color > .lua-planos { grid-area: pla; }
+/* las asas: viven en el hueco entre zonas. Se ven al pasar el ratón, con el foco o al arrastrar */
+.col-asa { position: relative; z-index: 8; touch-action: none; outline: none; }
+.col-asa::after { content: ''; position: absolute; inset: 0; margin: auto; border-radius: calc(3px * var(--radio)); background: var(--tinta); opacity: 0; transition: opacity 120ms, background-color 120ms; }
+.col-asa.mon, .col-asa.ins { width: 16px; cursor: col-resize; align-self: stretch; justify-self: end; margin-right: -13px; }
+.col-asa.mon { grid-area: mon; }
+.col-asa.ins { grid-area: vis; }
+.col-asa.mon::after, .col-asa.ins::after { width: 4px; height: 48px; }
+.col-asa.pla { grid-area: pla; height: 16px; cursor: row-resize; align-self: start; margin-top: -13px; justify-self: stretch; }
+.col-asa.pla::after { width: 48px; height: 4px; }
+.col-asa:hover::after, .col-asa:focus-visible::after { opacity: .38; }
+.col-asa.arrastrando::after { opacity: 1; background: var(--azul); }
+.lua-monitores { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.lua-monitores .monitores { flex: 1; width: auto; min-height: 0; border: 0; overflow: hidden; background: var(--lua-isla); border-radius: var(--lua-r);
+  backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--lua-isla-brillo), inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+.lua-monitores .mon-cab { background: transparent; border: 0; padding: 8px 8px 4px; height: auto; }
+.lua-monitores .mon-cuerpo { margin: 0 8px 8px; border-radius: calc(10px * var(--radio)); overflow: hidden; background: var(--lua-campo); }
+.lua-planos { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 12px; min-height: 0; min-width: 0;
+  background: var(--lua-isla); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6); border-radius: var(--lua-r);
+  box-shadow: inset 0 1px 0 var(--lua-isla-brillo), inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+.planos-cab { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.planos-cab b { font-size: 14px; font-weight: 650; color: var(--tinta); }
+.planos-pista { margin-left: 6px; }
+.planos-der { margin-left: auto; display: flex; gap: 6px; }
+.planos-tira { flex: 1; min-height: 0; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; }
+.plano { position: relative; flex: none; width: 168px; height: 100%; padding: 0; border: 0; border-radius: calc(10px * var(--radio)); overflow: hidden; cursor: pointer;
+  background: var(--alrededor); box-shadow: inset 0 0 0 1px var(--lua-filo); }
+.plano.sel { box-shadow: 0 0 0 2px var(--azul), 0 0 14px color-mix(in srgb, var(--azul) 35%, transparent); }
+.plano-img { position: absolute; inset: 0; background: center / cover no-repeat; }   /* La miniatura es un solo fotograma. Repetida en horizontal parecía un plano con el mismo cuadro tres veces */
+.plano-n { position: absolute; left: 6px; top: 6px; max-width: calc(100% - 12px); height: 18px; padding: 0 7px; display: flex; align-items: center; border-radius: calc(5px * var(--radio));
+  background: var(--lua-placa); color: var(--tinta); font-size: 11.5px; font-weight: 600; }
+.plano.sel .plano-n { background: var(--blanco); color: var(--lua-sel-t); }
+.plano-t { position: absolute; left: 6px; bottom: 6px; height: 18px; padding: 0 6px; display: flex; align-items: center; border-radius: calc(5px * var(--radio));
+  background: color-mix(in srgb, var(--sombra-c) 62%, transparent); color: var(--blanco); font-size: 11.5px; font-weight: 600; }
+.plano-c { position: absolute; right: 6px; bottom: 6px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--sombra-c) 62%, transparent); color: var(--blanco); }
+/* Sonido: el visor pequeño y la mezcla arriba; la sonoridad del máster y las pistas de audio abajo */
+.editor.espacio-sonido .medio { grid-template-columns: clamp(380px, 34vw, 520px) minmax(0, 1fr) !important; }
+.editor.espacio-sonido .medio > .inspector { display: none !important; }
+.lua-mezcla, .lua-sonoridad, .lua-son-pistas { min-height: 0; min-width: 0; padding: 12px 14px; background: var(--lua-isla); border-radius: var(--lua-r);
+  backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--lua-isla-brillo), inset 0 0 0 1px var(--lua-isla-borde), var(--lua-isla-sombra); }
+.lua-mezcla { display: flex; align-items: stretch; overflow: hidden; }
+.lua-mezcla .mz-tiras { flex: 1; min-width: 0; gap: 8px; }
+.lua-mezcla .mz-tira { flex: 1 1 0; width: auto; min-width: 0; background: var(--lua-campo); border: 0; border-radius: calc(12px * var(--radio)); }
+.lua-mezcla .mz-master { flex: 1.1 1 0; width: auto; background: var(--lua-campo2); }
+.lua-mezcla .mz-sep { display: none; }
+/* En Sonido el fader crece con la tira (Mezclador.tsx, useAltoFader). Con tope, para que no sea una regla */
+.lua-mezcla .mz-fader { flex: 1 1 auto; height: auto; min-height: 120px; max-height: 560px; }
+.lua-son-abajo { display: grid; grid-template-columns: clamp(380px, 34vw, 520px) minmax(0, 1fr); gap: 10px; min-height: 0; }
+@media (max-height: 760px) { .lua-son-abajo { gap: 8px; } }
+.lua-sonoridad { display: flex; flex-direction: column; gap: 8px; }
+.son-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.son-cab b { font-size: 14px; font-weight: 650; color: var(--tinta); }
+.son-graf { position: relative; flex: 1; min-height: 0; cursor: pointer; border-radius: calc(8px * var(--radio)); background: var(--lua-campo); }
+.son-barra { position: absolute; bottom: 0; background: color-mix(in srgb, var(--tinta2) 70%, transparent); border-radius: calc(1px * var(--radio)) calc(1px * var(--radio)) 0 0; }
+.son-objetivo { position: absolute; left: 0; right: 0; height: 1px; background: var(--tinta); opacity: .55; z-index: 2; }
+.son-objetivo span { position: absolute; right: 6px; top: -17px; padding: 0 4px; border-radius: calc(4px * var(--radio)); background: var(--lua-campo); font-size: 11px; font-style: normal; color: var(--tinta2); z-index: 1; }
+.son-cabezal { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--azul); box-shadow: 0 0 6px var(--azul); }
+.son-vacio { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px; }
+.son-eje { display: flex; justify-content: space-between; }
+.lua-son-pistas { display: flex; flex-direction: column; gap: 6px; }
+.lua-son-pistas .mz-pistas { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.lua-son-pistas .mz-lista { flex: 1; min-height: 0; max-height: none; overflow-y: auto; }
+.lua-son-pistas .mz-fila { grid-template-columns: minmax(0, 1fr) 180px 220px; min-height: 38px; }
+
+/* los marcadores son los capítulos: una banderita con su número, en orden */
+:root[data-tema^=lua] .lt .regla { counter-reset: capitulo; }
+:root[data-tema^=lua] .lt .regla .marca { counter-increment: capitulo; width: 16px; height: 16px; margin-left: -1px; bottom: 2px; clip-path: polygon(0 0, 100% 0, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+  border-radius: calc(3px * var(--radio)) calc(3px * var(--radio)) calc(3px * var(--radio)) 0; display: flex; align-items: center; justify-content: center; }
+:root[data-tema^=lua] .lt .regla .marca::after { content: counter(capitulo); font: 700 11px/1 var(--letra); color: var(--lua-sel-t); }
+/* la Luna en fase sobre la imagen (el kit en marcha) va en claro en los dos modos */
+.fase-luna { display: block; flex: none; }
+:root[data-tema^=lua] .lt .regla .marca-n { margin-left: 11px; bottom: 2px; height: 16px; line-height: 16px; font-size: 11px; padding: 0 5px; color: var(--tinta);
+  background: var(--lua-placa); border-radius: calc(4px * var(--radio)); box-shadow: inset 0 0 0 1px var(--lua-filo); }
+/* en Color y Sonido no se mueven los planos: fuera los tiradores y la zona segura, que tapaban la imagen */
+.editor:is(.espacio-color, .espacio-sonido) .visor :is(.manejadores, .zona-segura) { display: none !important; }
+
+/* estudio de voz en Sonido: tercera isla, junto a la sonoridad y las pistas */
+:root[data-tema^=lua] .espacio-sonido .lua-son-abajo:has(.lua-voz) { grid-template-columns: clamp(340px, 30vw, 500px) minmax(0, 1fr) clamp(280px, 24vw, 340px); }
+.lua-voz { min-height: 0; min-width: 0; padding: 12px 14px; background: var(--lua-isla); border-radius: var(--lua-r); display: flex; flex-direction: column; gap: 8px; }
+.lua-voz .son-cab .etq { font-size: 11px; color: var(--suave); }
+.lv-filas { display: flex; flex-direction: column; gap: 6px; }
+.lv-fila { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 8px; }
+.lv-desc { margin: 0; flex: none; }
+.lv-oir, .lv-acciones { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lv-ab { flex: 1; min-width: 0; justify-content: flex-start; }
+.lv-ab.antes { color: var(--tinta); }
+.lv-acciones { margin-top: auto; }
+@media (max-height: 760px) { .lua-voz { padding: 8px 12px; gap: 6px; } }
+.lua-voz .btn { width: auto; min-width: 28px; padding: 0 10px; gap: 6px; height: 28px; white-space: nowrap; }
+.lua-voz .lv-oir .btn.contorno { width: 30px; padding: 0; justify-content: center; }
+.lua-voz .lv-ab { overflow: hidden; text-overflow: ellipsis; }
+/* A 650 de alto caben las nueve pestañas de la biblioteca sin desplazar */
+@media (max-height: 760px) {
+  :root[data-tema^=lua] .biblio nav { padding-block: 6px; gap: 1px; }
+  :root[data-tema^=lua] .biblio nav button { min-height: 34px; max-height: 40px; flex: 1 1 36px; gap: 2px; }
+  :root[data-tema^=lua] .biblio nav button span { font-size: 10.5px; line-height: 1.1; }
+  :root[data-tema^=lua] .biblio nav button:nth-of-type(5) { margin-top: 9px; }
+  :root[data-tema^=lua] .biblio nav button:nth-of-type(5)::before { top: -5px; }
+}
+/* La papelera de Inicio, a la altura del texto de las islas y no pegada al borde de la ventana */
+:root[data-tema^=lua] .papelera-boton { margin-left: 10px; }
+:root[data-tema^=lua] .papelera { margin-bottom: 6px; }
+
+/* Las miniaturas de los catálogos tienen un tamaño máximo. Antes crecían con el panel y en un proyecto vertical,
+   con la biblioteca ancha, cada transición salía de 500 px. Las columnas se reparten solas con un mínimo (así en un panel
+   estrecho caben dos o tres) y cada tarjeta se queda en un tope, así que en un panel ancho caben muchas y no se estiran.
+   (auto-fill cuenta con el máximo de la columna, por eso el tope va en la tarjeta y no en la columna) */
+:root[data-tema^=lua] .editor .medios { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px 10px; }
+:root[data-tema^=lua] .editor .medios > * { max-width: 124px; }
+:root[data-tema^=lua] .editor .tz-lista { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 10px; }
+:root[data-tema^=lua] .editor .tz-lista > * { max-width: 112px; }
+:root[data-tema^=lua] .editor .ef-rejilla { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px 6px; }
+:root[data-tema^=lua] .editor .ef-rejilla > * { max-width: 92px; }
+:root[data-tema^=lua] .editor .estilos { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 10px 6px; }
+:root[data-tema^=lua] .editor .estilos > * { max-width: 96px; }
+:root[data-tema^=lua] .editor .img-rejilla { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 6px; }
+:root[data-tema^=lua] .editor .img-rejilla > * { max-width: 88px; }
+
+/* La mejora de voz, en pasos. Arriba se ve cómo suena la toma ahora, en medio se elige y se escucha, y abajo
+   hay un solo botón principal que cambia con el paso (calcular, usar, en uso). Un fallo se dice en el panel */
+.lua-voz { gap: 10px; }
+.lua-voz .son-cab { align-items: center; }
+.lv-ahora { min-width: 0; font-size: 12px; color: var(--apagado); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-estado { margin: 0; color: var(--apagado); line-height: 1.4; }
+.lv-error { margin: 0; color: var(--coral-t); line-height: 1.4; overflow-wrap: anywhere; max-height: 3.6em; overflow: hidden; }
+.lv-oir { flex-wrap: nowrap; gap: 8px; }
+.lua-voz .lv-oir .btn.lv-tocar { width: auto; padding: 0 12px; flex: none; }
+.lv-seg { display: flex; flex: 1; min-width: 0; padding: 2px; gap: 2px; border-radius: var(--lua-r2); background: var(--lua-campo); }
+.lv-seg button { flex: 1; min-width: 0; height: 26px; border: 0; border-radius: calc(var(--lua-r2) * 0.75); background: none; color: var(--tinta2); font: inherit; font-size: var(--f-s); cursor: pointer; }
+.lv-seg button:hover:not(:disabled):not(.sel) { color: var(--tinta); }
+.lv-seg button.sel { background: var(--lua-campo2); color: var(--tinta); font-weight: 600; }
+.lv-seg button:disabled { opacity: .45; cursor: default; }
+.lv-acciones { gap: 8px; flex-wrap: nowrap; }
+.lua-voz .lv-acciones .btn { flex: 1; min-width: 0; justify-content: center; }
+.lua-voz .lv-acciones .btn.principal { flex: 1.3; }
+
+/* A 650 de alto la fila de abajo de Sonido se quedaba en 195 (la regla de arriba, con más peso, ganaba a la de
+   .espacio-sonido) y la mejora de voz se salía de su panel. Con 244 caben la toma, el modo, escuchar y los dos botones */
+@media (max-height: 760px) { :root[data-tema^=lua] .editor.espacio-sonido { grid-template-rows: 42px minmax(0, 1fr) 244px; } }
+
+/* En la barra de la línea de tiempo, con la barra ancha, los botones de uso diario llevan su nombre al lado del icono.
+   El resto sigue con icono y ayuda. Por debajo de 1700 px de barra no caben y se quedan como estaban */
+.lt .herr .herr-nom { display: none; }
+@container lt (min-width: 1700px) {
+  .lt .herr .herr-nom { display: inline; font-size: var(--f-s); font-weight: 500; white-space: nowrap; }
+  .lt .herr .btn.peq:has(> .herr-nom) { width: auto; padding-inline: 8px 10px; gap: 6px; }
+}
+
+/* El tipo de efectos y de transiciones, en un desplegable de una fila que ocupa todo el ancho */
+.bib-tipos-sel { display: flex; }
+.bib-tipos-sel > * { flex: 1; min-width: 0; }
+
+/* Sonido sin huecos. En una mezcla la barra de calidad del visor no pinta nada: fuera, y la imagen gana ese alto.
+   Con vídeo horizontal el visor se ensancha hasta lo que da su alto (16:9). Con vídeo vertical (el reel) ocupa una columna
+   entera, del encabezado al borde de abajo, y la mezcla y las tres islas de abajo se reparten el resto */
+.editor.espacio-sonido .visor-barra { display: none !important; }
+.editor.espacio-sonido .medio { grid-template-columns: clamp(400px, calc((100vh - 382px) * 1.7778 + 64px), 44vw) minmax(0, 1fr) !important; }
+.editor.espacio-sonido.son-vertical { grid-template-columns: clamp(300px, calc((100vh - 190px) * 0.5625 + 72px), 36vw) minmax(0, 1fr); }
+.editor.son-vertical > .cabecera { grid-column: 1 / -1; grid-row: 1; }
+.editor.son-vertical > .medio { display: contents; }
+.editor.son-vertical .medio > .visor-pila { grid-column: 1; grid-row: 2 / 4; }
+.editor.son-vertical .medio > .lua-mezcla { grid-column: 2; grid-row: 2; }
+.editor.son-vertical > .lua-son-abajo { grid-column: 2; grid-row: 3; }
+:root[data-tema^=lua] .editor.son-vertical .lua-son-abajo:has(.lua-voz) { grid-template-columns: minmax(270px, .9fr) minmax(330px, 1.1fr) minmax(270px, .9fr); }
+.lua-son-pistas .mz-fila { grid-template-columns: minmax(60px, .5fr) minmax(0, 1fr) minmax(0, 1.05fr); }
+.son-cab b { white-space: nowrap; }
+
+/* Franja de clips por transcribir sobre el texto ya transcrito */
+.tr-falta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; margin: 0 0 8px; border-radius: calc(10px * var(--radio)); background: var(--lua-campo); font-size: 13px; color: var(--tinta2); }
+.tr-falta-t { flex: 1 1 260px; min-width: 0; }
+.tr-falta b { color: var(--tinta); font-weight: 600; }
+
+/* Sonido crece con la ventana. Letra, botones, desplegables y asas escalan con el ancho para que en 1080p no se vea
+   la letra de una ventana pequeña en medio de mucho espacio. En 1280 queda como estaba */
+.editor.espacio-sonido :is(.lua-mezcla, .lua-sonoridad, .lua-son-pistas, .lua-voz) {
+  --f-xs: clamp(11px, calc(0.42vw + 5.6px), 15px); --f-s: clamp(12px, calc(0.52vw + 6px), 17px); --son-h: clamp(28px, calc(0.9vw + 17px), 40px); }
+.editor.espacio-sonido .son-cab b { font-size: clamp(14px, calc(0.5vw + 8px), 19px); }
+.editor.espacio-sonido .son-cab .etq, .editor.espacio-sonido .lv-ahora { font-size: var(--f-xs); }
+.editor.espacio-sonido .mz-cab b { font-size: calc(var(--f-s) * 1.1); }
+.editor.espacio-sonido .mz-valor { font-size: var(--f-s); height: auto; }
+.editor.espacio-sonido :is(.lua-mezcla, .lua-son-pistas, .lua-voz) :is(.campo, .mz-din) { min-height: var(--son-h); height: var(--son-h); font-size: var(--f-s); }
+.editor.espacio-sonido .lua-voz .btn, .editor.espacio-sonido .lua-mezcla .mz-mudo { height: var(--son-h); font-size: var(--f-s); }
+.editor.espacio-sonido .lua-mezcla .mz-mudo { min-width: var(--son-h); }
+.editor.espacio-sonido .lv-seg button { height: calc(var(--son-h) - 4px); }
+.editor.espacio-sonido .lua-son-pistas .mz-fila { min-height: calc(var(--son-h) + 10px); gap: calc(var(--f-s) * 1.2); }
+.editor.espacio-sonido .lua-son-pistas .mz-tit { font-size: var(--f-xs); }
+.editor.espacio-sonido .mz-carril { width: calc(var(--f-s) * 1.8); }
+.editor.espacio-sonido .mz-asa { width: calc(var(--f-s) * 1.9); height: calc(var(--f-s) * 0.9); margin-top: calc(var(--f-s) * -0.45); }
+.editor.espacio-sonido .mz-raya { width: 5px; }
+.editor.espacio-sonido .mz-fader { gap: calc(var(--f-s) * 0.9); }
+.editor.espacio-sonido .mz-datos span { font-size: var(--f-xs); }
+.editor.espacio-sonido .mz-datos b { font-size: calc(var(--f-s) * 1.15); }
+.editor.espacio-sonido .lua-sonoridad .nota, .editor.espacio-sonido .lua-voz .nota, .editor.espacio-sonido .lv-estado { font-size: var(--f-s); }
+.editor.espacio-sonido .lv-fila { grid-template-columns: calc(var(--f-s) * 3.4) minmax(0, 1fr); }
+
+.mz-esc { display: none; }
+.lua-mezcla .mz-esc { display: block; position: absolute; left: calc(100% + 10px); transform: translateY(-50%); pointer-events: none; white-space: nowrap;
+  font-size: var(--f-xs); line-height: 1; color: var(--apagado); font-variant-numeric: tabular-nums; }
+.lua-mezcla .mz-carril { overflow: visible; margin-right: calc(var(--f-xs) * 2.4); }
+/* 1280 en vertical: el reparto de la fila de abajo da más a las pistas, que llevan dos desplegables */
+:root[data-tema^=lua] .editor.son-vertical .lua-son-abajo:has(.lua-voz) { grid-template-columns: minmax(200px, .7fr) minmax(370px, 1.3fr) minmax(250px, .9fr); }
+.editor.son-vertical .lua-son-pistas .mz-fila { grid-template-columns: minmax(84px, .55fr) minmax(0, 1fr) minmax(0, 1fr); }
+/* 16:9: la sonoridad, que es lo que se mira, gana ancho. Las pistas son dos desplegables por fila y no necesitan tanto */
+:root[data-tema^=lua] .editor.espacio-sonido:not(.son-vertical) .lua-son-abajo:has(.lua-voz) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) clamp(300px, 23vw, 400px); }
+.editor.espacio-sonido .lua-son-pistas .mz-lista { gap: calc(var(--f-s) * 0.4); }
+
+.editor.espacio-sonido .son-cab .etq { white-space: nowrap; }
+.editor.espacio-sonido .lua-mezcla .mz-valor { margin-top: calc(var(--f-s) * 0.7); }
+
+.tr-falta { flex-direction: column; align-items: stretch; gap: 8px; flex: none; }
+.tr-falta-t { flex: none; line-height: 1.4; }
+.tr-falta .tr-botones { display: flex; gap: 8px; flex-wrap: wrap; }
+.tr-falta .btn { width: auto; height: auto; min-height: 30px; padding: 4px 12px; gap: 6px; white-space: nowrap; flex: 0 1 auto; }
+/* la letra de Sonido crece con el ancho, pero la fila de abajo tiene un alto que depende de la ventana: con poco alto se queda como estaba */
+@media (max-height: 900px) { .editor.espacio-sonido :is(.lua-mezcla, .lua-sonoridad, .lua-son-pistas, .lua-voz) { --f-xs: 11.5px; --f-s: 13px; --son-h: 30px; } }
+@media (max-height: 760px) { .editor.espacio-sonido :is(.lua-mezcla, .lua-sonoridad, .lua-son-pistas, .lua-voz) { --f-xs: 11px; --f-s: 12px; --son-h: 28px; } }
+/* con poco alto la mejora de voz tiene que caber en su isla: los huecos de 10 px de la versión grande ganaban a los de 6 px de aquí */
+@media (max-height: 760px) { .editor.espacio-sonido .lua-voz { gap: 6px; padding: 8px 12px; } .editor.espacio-sonido .lv-filas { gap: 4px; } .editor.espacio-sonido .lua-voz .nota, .editor.espacio-sonido .lv-estado { line-height: 1.3; } }
+
+/* Con el zoom al 100 % el vídeo es más grande que el visor y se arrastra dentro. Sin recortar se salía por encima de toda la ventana */
+:root[data-tema^=lua] .visor:not(.completa) .lienzo.mover { overflow: hidden; }
+
+/* Color. El inspector es una columna alta y quedaba medio vacío. La letra y las filas crecen con la pantalla (como en
+   Sonido) y el color básico enseña Luz y Color una debajo de la otra (EfectosParams, GruposJuntos) */
+:root[data-tema^=lua] .editor.espacio-color .medio > .inspector { --f-xs: clamp(11.5px, .66vw, 15px); --f-s: clamp(12.5px, .78vw, 16.5px); }
+:root[data-tema^=lua] .editor.espacio-color .medio > .inspector .col-panel .fila-prop { min-height: clamp(28px, 4.1vh, 50px); }
+:root[data-tema^=lua] .editor.espacio-color .col-arriba > .btn:first-of-type:not(.desp) { margin-left: auto; }
+.fp-grupo { margin: clamp(10px, 2.2vh, 26px) 0 4px; padding-top: clamp(8px, 1.6vh, 18px); font-size: var(--f-s); font-weight: 650; color: var(--tinta); border-top: 1px solid var(--lua-filo); }
+.fp-grupo:first-child, .col-arriba + .fp-grupo { margin-top: 4px; padding-top: 0; border-top: 0; }
+
+/* Con «Guardado» y «IA conectada» juntos la cabecera de 1280 no daba para el nombre del proyecto (quedaba «Muest…») y el texto
+   pisaba el formato. En ventanas de menos de 1500 la marca de la IA es el punto y «IA»; el texto entero sigue en su ayuda */
+@media (max-width: 1499px) { :root[data-tema^=lua] .cab-estado .mia-mas { display: none; } }
+:root[data-tema^=lua] .cab-estado { overflow: hidden; }
+
+/* Tras exportar sale el botón de la cola («Exportado») y a 1280 el nombre del proyecto quedaba en «Muest…». En ventanas de menos de
+   1400 el botón de la cola es el icono (o el anillo) y su texto va en la ayuda, y la cabecera ajusta un poco su relleno. El nombre, si
+   aun así no cabe, sale con puntos suspensivos y entero en su ayuda, como los clips de la línea de tiempo (data-auditor libre) */
+@media (max-width: 1399px) {
+  :root[data-tema^=lua] .cab-der .cola-boton > .num:not(.cola-mas) { display: none; }
+  :root[data-tema^=lua] .cab-der .cola-boton { padding: 0 8px; gap: 4px; }
+  :root[data-tema^=lua] .cab-der .btn.principal { padding: 0 16px 0 20px; }
+  :root[data-tema^=lua] .cab-der { gap: 6px; }
+  :root[data-tema^=lua] .cab-izq { column-gap: 8px; }
+}
